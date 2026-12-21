@@ -398,7 +398,7 @@
         '<p>Mnie zajęło to lata. Tobie wystarczą 2 dni: poznasz cały system, a Twoja trenerka przeprowadzi Cię przez każdy ruch. Nie musisz zostać mistrzem. Wystarczy, że wyjdziesz na parkiet i będziesz wiedział, co robić.</p>'+
         '<p class="mk-sign"><em>— Damian Myśliwy, twórca systemu Dance Control</em></p>';
       // C14: grafika przemiany – kiedyś (slajd 5 webinaru) → dziś (slajd 7 webinaru)
-      const PO2=(new URLSearchParams(location.search)).get('po')==='2'; // wariant: „dziś” = selfie Damiana na sali podczas szkolenia
+      const PO2=(new URLSearchParams(location.search)).get('po')!=='1'; /* 21.12: domyślnie wariant 3 (Jakub); ?po=1 = zdjęcie z klubu */ // wariant: „dziś” = selfie Damiana na sali podczas szkolenia
       const BA2=(new URLSearchParams(location.search)).get('ba')==='2'; // wariant: „kiedyś” = zdjęcie z Club Mirage
       { const iw=k.querySelector('[data-id="74edde6"] .elementor-widget-container'); if (iw) iw.innerHTML='<div class="mk-ba"><figure class="mk-ba-i mk-ba-b'+(BA2?' mk-ba-mirage':'')+'"><img src="https://jakublubczynski.github.io/makieta-grupowe/c/kadry/'+(BA2?'damian_mirage.jpg':'damian_kiedys.jpg')+'" alt="Damian Myśliwy kiedyś"><figcaption>KIEDYŚ</figcaption></figure><span class="mk-ba-arrow" aria-hidden="true">→</span><figure class="mk-ba-i mk-ba-a'+(PO2?' mk-ba-sala':'')+'"><img src="https://jakublubczynski.github.io/makieta-grupowe/c/kadry/'+(PO2?'damian_sala.jpg':'damian_dzis.jpg')+'" alt="Damian Myśliwy dziś"><figcaption>DZIŚ</figcaption></figure></div>'; }
       tag(k,'C13 · „Też stałem pod ścianą” – historia Damiana – podróż bohatera, krótka'); { const x=k.querySelector(':scope > .mk-tag'); if (x) x.style.top='60px'; } }
