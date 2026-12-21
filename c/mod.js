@@ -401,6 +401,8 @@
       const PO2=(new URLSearchParams(location.search)).get('po')!=='1'; /* 21.12: domyślnie wariant 3 (Jakub); ?po=1 = zdjęcie z klubu */ // wariant: „dziś” = selfie Damiana na sali podczas szkolenia
       const BA2=(new URLSearchParams(location.search)).get('ba')==='2'; // wariant: „kiedyś” = zdjęcie z Club Mirage
       { const iw=k.querySelector('[data-id="74edde6"] .elementor-widget-container'); if (iw) iw.innerHTML='<div class="mk-ba"><figure class="mk-ba-i mk-ba-b'+(BA2?' mk-ba-mirage':'')+'"><img src="https://jakublubczynski.github.io/makieta-grupowe/c/kadry/'+(BA2?'damian_mirage.jpg':'damian_kiedys.jpg')+'" alt="Damian Myśliwy kiedyś"><figcaption>KIEDYŚ</figcaption></figure><span class="mk-ba-arrow" aria-hidden="true">→</span><figure class="mk-ba-i mk-ba-a'+(PO2?' mk-ba-sala':'')+'"><img src="https://jakublubczynski.github.io/makieta-grupowe/c/kadry/'+(PO2?'damian_sala.jpg':'damian_dzis.jpg')+'" alt="Damian Myśliwy dziś"><figcaption>DZIŚ</figcaption></figure></div>'; }
+      // C15 (21.12): układ – nagłówek, pod nim grafika kiedyś → dziś, pod nią tekst (na komputerze w 2 kolumnach)
+      { const hw=k.querySelector('[data-id="0bc3e94"]'), imw=k.querySelector('[data-id="74edde6"]'); if (hw && imw) { hw.after(imw); hide(k.querySelector('[data-id="b8ae7ef"]')); k.classList.add('mk-story'); } }
       tag(k,'C13 · „Też stałem pod ścianą” – historia Damiana – podróż bohatera, krótka'); { const x=k.querySelector(':scope > .mk-tag'); if (x) x.style.top='60px'; } }
 
     // C2: zamknięcie strony z przyciskiem i P.S.
