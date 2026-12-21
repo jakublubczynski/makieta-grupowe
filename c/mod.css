@@ -760,3 +760,36 @@ i.mk-ico svg{width:100%;height:100%;display:block}
 .mk-hc:not(.mk-hw-dark) .elementor-heading-title .text{color:#000F2B!important}
 .mk-merged{padding-top:56px;padding-bottom:24px}
 @media(max-width:899px){.mk-merged{padding-top:44px}}
+/* C7 problem */
+.mk-prob{background:#000F2B;color:#fff}
+.mk-prob-l{text-align:center;font:400 16px Poppins,sans-serif;color:rgba(255,255,255,.75);margin:-8px 0 24px}
+.mk-prob-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1040px;margin:0 auto}
+.mk-prob-g blockquote{margin:0;padding:18px 20px;background:rgba(255,255,255,.07);border-radius:12px;font:italic 400 16px/1.5 Poppins,sans-serif;color:#fff}
+.mk-prob-b{max-width:760px;margin:28px auto 0;text-align:center;font:400 18px/1.55 Poppins,sans-serif;color:#e6e9f0}.mk-prob-b b{color:#F5C70F}
+/* C8 system */
+.mk-sys{padding:48px 20px 40px}
+.mk-sys-l{text-align:center;font:400 16px Poppins,sans-serif;color:rgba(255,255,255,.75);margin:-8px 0 24px}
+.mk-sys-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1140px;margin:0 auto}
+.mk-sys-c{background:#fff;border-radius:12px;padding:20px;color:#1b2333}
+.mk-sys-c em{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#F5C70F;color:#000F2B;font:700 15px Poppins,sans-serif;font-style:normal;margin-bottom:10px}
+.mk-sys-c b{display:block;font:700 17px Poppins,sans-serif;color:#000F2B;margin-bottom:4px}.mk-sys-c span{display:block;font:400 15px/1.5 Poppins,sans-serif;color:#3a4356}
+/* C9 razem */
+.mk-sum{max-width:980px;margin:20px auto 0;padding:20px 24px;background:#fff6d6;border-radius:12px;display:flex;align-items:center;gap:20px;font:400 15px/1.5 Poppins,sans-serif;color:#1b2333}
+.mk-sum>div:first-child{flex:1}.mk-sum b{color:#000F2B}
+.mk-sum-p{font:400 14px Poppins,sans-serif;color:#3a4356;white-space:nowrap}.mk-sum-p span{display:block;font:800 26px "Barlow Condensed",sans-serif;color:#000F2B}
+.mk-sum-btn{white-space:nowrap}
+/* C10 wesele nie poczeka */
+.mk-now{background:#000F2B;color:#fff;text-align:center}
+.mk-now-l{max-width:720px;margin:-8px auto 24px;font:400 17px/1.55 Poppins,sans-serif;color:#e6e9f0}
+.mk-now-g{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:0 0 26px}
+.mk-now-t{display:block;min-width:200px;padding:16px 20px;background:#fff;border-radius:12px;text-decoration:none!important}
+.mk-now-t b{display:block;font:800 24px "Barlow Condensed",sans-serif;color:#000F2B;text-transform:uppercase}
+.mk-now-t span{display:block;font:600 14px Poppins,sans-serif;color:#c79a00;margin-top:2px}
+.mk-now-btn{min-width:360px;text-transform:uppercase}
+@media(max-width:899px){
+ .mk-prob-g,.mk-sys-g{grid-template-columns:minmax(0,1fr)}
+ .mk-prob-b{font-size:16px}
+ .mk-sum{flex-direction:column;align-items:stretch;text-align:left}.mk-sum-btn{width:100%}
+ .mk-now-t{min-width:0;flex:1 1 100%}.mk-now-btn{min-width:0;width:100%}
+}
+@media(max-width:899px){.mk-prob-g blockquote:nth-child(n+4){display:none}.mk-prob-g blockquote{padding:14px 16px}}

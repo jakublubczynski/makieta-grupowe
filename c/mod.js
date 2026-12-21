@@ -311,11 +311,13 @@
     { const s=document.createElement('section'); s.className='mk-c mk-stack'; s.id='co-dostajesz';
       const it=[['🗓️','2 dni, 10 godzin na sali','Sobota 10:00–15:00 i niedziela 9:30–15:00 w Warszawie.'],
         ['💃','Twoja indywidualna trenerka','Tańczysz z nią w parze. Daje Ci bezpośredni feedback i poprawia Cię na bieżąco. Tańczysz też z pozostałymi trenerkami.'],
+        ['👫','Bez dopłaty za partnerkę','Możesz przyjść z partnerką: dołącza do tańca w parze bez dopłaty, a trenerka pracuje z Wami obojgiem. Możesz też przyjść sam.'],
         ['🎯','Główny trener i dodatkowe trenerki','Szkolenie prowadzi główny trener, a dodatkowe trenerki chodzą po sali i pomagają.'],
         ['🧠','System Dance Control','Rytm, prosty zestaw ruchów, łączenie ich w swobodny taniec i pewne prowadzenie partnerki. Bez skomplikowanych schematów i bez choreografii.'],
         ['📱','Kurs Dance Control Online na 90 dni','Po szkoleniu utrwalasz i ćwiczysz w domu. 90 dni liczymy od dnia, w którym odbierzesz kurs.'],
         ['🛡️','Gwarancja satysfakcji',GW]];
       s.innerHTML='<div class="mk-in">'+HC('CO DOSTAJESZ ','W CENIE')+'<ul class="mk-stack-l">'+it.map(x=>'<li><i>'+x[0]+'</i><div><b>'+x[1]+'</b><span>'+x[2]+'</span></div></li>').join('')+'</ul>'+
+        '<div class="mk-sum"><div><b>Razem:</b> 10 godzin na sali z własną trenerką, system Dance Control, kurs online na 90 dni i gwarancja satysfakcji.</div><div class="mk-sum-p"><span>2&nbsp;500&nbsp;zł</span> albo 10 rat po 250&nbsp;zł (0%)</div><a href="#cena" class="mk-btn mk-sum-btn">Wybierz termin</a></div>'+
         '<div class="mk-why"><b>Dlaczego 2&nbsp;500&nbsp;zł?</b><p>Nie płacisz za godziny na sali, tylko za efekt. To system stworzony dla mężczyzn, który w 2 dni daje praktyczny taniec na wesela, imprezy i do klubu. Zamiast długich miesięcy zajęć masz jeden intensywny weekend, własną trenerkę i korektę na żywo, a potem kurs online do utrwalenia. Jeśli uznasz, że nie było warto, oddamy Ci pieniądze.</p></div></div>';
       root.insertBefore(s, sec('26e0f960')); tag(s,'C1 · nowa sekcja: co dostajesz + dlaczego taka cena'); }
 
@@ -345,6 +347,35 @@
       if (ac && b) { const bt=b.querySelector(':scope > .mk-tag'); if (bt) bt.after(ac); else b.prepend(ac); ac.classList.add('mk-merged'); hide(a); tagC(b,'C6 · połączone: „Czy jest inna droga” + porównanie'); } }
     tagC(sec('1181023'),'C6 · „Kim jestem” przeniesione przed cenę');
     { const fq=sec('4700882'); if (fq) { fq.querySelectorAll('details').forEach(d=>{ const q=(d.querySelector('summary')||{}).innerText||''; if (/Dla kogo przeznaczone|Co dokładnie obejmuje program|Ile kosztuje udział/.test(q)) d.style.display='none'; }); tagC(fq,'C6 · FAQ bez 3 pytań, które dublowały sekcje'); } }
+
+
+    { const sb=document.querySelector('.mk-sum-btn'); if (sb) sb.addEventListener('click',toCena); tagC(document.getElementById('co-dostajesz'),'C9 · + bez dopłaty za partnerkę, podsumowanie „razem”'); }
+
+    // C7: problem klienta jego słowami, zaraz po filmie (cytaty z rozmów: persona Karola, sekcja 8)
+    { const s=document.createElement('section'); s.className='mk-c mk-prob'; s.id='problem';
+      const q=['wszyscy tańczą, a ja wyglądam jak drewno, nie?','chciałbym się też bawić, a nie tylko patrzeć na innych.','żeby nie było głupio mi przed gośćmi na własnym weselu','Mam problem z dobrym poprowadzeniem kobiety, tak żeby wiedziała, co ma robić.','Kobieta lubi tańczyć, ja pójdę z nią i co będę siedział (…), ona będzie tańczyła z kim innym','raczej na trzeźwo to nawet nie zejdę na parkiet.'];
+      s.innerHTML='<div class="mk-in">'+HC('ZNASZ TO ','Z PARKIETU?','mk-hw-dark')+'<p class="mk-prob-l">Tak mówią nam mężczyźni w rozmowach przed szkoleniem:</p><div class="mk-prob-g">'+q.map(x=>'<blockquote>„'+x+'”</blockquote>').join('')+'</div>'+
+        '<p class="mk-prob-b">To nie znaczy, że nie masz talentu. Brakuje Ci prostego systemu: jak złapać rytm, co zrobić z nogami i rękami i jak poprowadzić partnerkę. <b>Tego uczymy w 2 dni.</b></p></div>';
+      root.insertBefore(s, sec('4bf64ee')); tag(s,'C7 · nowa sekcja: problem słowami klientów'); }
+
+    // C8: na czym polega system (oferta Karola, sekcja 4) – w połączonej sekcji porównania
+    { const cs=sec('0ef232f'); if (cs && !cs.querySelector('.mk-sys')) {
+        const pts=[['Stabilna baza','Stoisz pewnie i pracujesz górą ciała. Nie musisz skakać po parkiecie.'],
+          ['Najwyżej dwa kroki','Nogi robią najwyżej dwa kroki do przodu albo dwa do tyłu. Bez schematów typu „dwa na jeden”.'],
+          ['Wolna głowa','Nie liczysz kroków i nie analizujesz każdego ruchu. Słuchasz muzyki i tańczysz.'],
+          ['Pełna kontrola prowadzenia','Prowadzisz partnerkę pewnie, lekko i bezpiecznie, nawet jeśli ona nie zna kroków.']];
+        cs.insertAdjacentHTML('beforeend','<div class="mk-sys"><div class="mk-in">'+HC('NA CZYM POLEGA ','SYSTEM DANCE CONTROL','mk-hw-dark')+'<p class="mk-sys-l">Jak najmniej zbędnych ruchów, jak największy efekt.</p><div class="mk-sys-g">'+pts.map((x,i)=>'<div class="mk-sys-c"><em>'+(i+1)+'</em><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')+'</div></div></div>');
+        tagC(cs,'C8 · + na czym polega system'); } }
+
+    // C10: „Wesele czy impreza nie poczekają” – po opiniach, z 3 najbliższymi terminami z WooCommerce
+    { const s=document.createElement('section'); s.className='mk-c mk-now'; s.id='terminy';
+      const f=document.querySelector('form.variations_form'); const mo={stycznia:0,lutego:1,marca:2,kwietnia:3,maja:4,czerwca:5,lipca:6,sierpnia:7,'września':8,'października':9,listopada:10,grudnia:11};
+      const now=new Date(); now.setHours(0,0,0,0); let v=[]; try{ v=JSON.parse(f.getAttribute('data-product_variations'))||[]; }catch(_){}
+      const tt=v.filter(x=>x.is_in_stock).map(x=>{ const m=x.attributes.attribute_data.match(/^(\d+)-(\d+)\s+(\S+)/); if(!m) return null; const mi=mo[m[3].toLowerCase()]; if(mi===undefined) return null; let y=now.getFullYear(); let d=new Date(y,mi,+m[2]); if(d<now&&(now-d)>864e5*60) d=new Date(++y,mi,+m[2]); return {d,l:(+m[1])+'–'+(+m[2])+' '+m[3].toLowerCase(),n:x.max_qty}; }).filter(x=>x&&x.d>=now).sort((a,b)=>a.d-b.d).slice(0,3);
+      const pl=n=>n===1?'miejsce':(n<5?'miejsca':'miejsc');
+      s.innerHTML='<div class="mk-in">'+HC('WESELE CZY IMPREZA ','NIE POCZEKAJĄ','mk-hw-dark')+'<p class="mk-now-l">Wesele, bal czy impreza firmowa mają swoją datę i się nie przesuną. Wybierz weekend przed tym dniem, żeby wejść na parkiet już z systemem w głowie. Liczba miejsc na każdy weekend jest ograniczona.</p>'+
+        '<div class="mk-now-g">'+tt.map(x=>'<a href="#cena" class="mk-now-t"><b>'+x.l+'</b><span>'+(x.n?'zostały '+x.n+' '+pl(x.n):'wolne miejsca')+'</span></a>').join('')+'</div><a href="#cena" class="mk-btn mk-now-btn">Wybierz termin i zapisz się</a></div>';
+      const rv=sec('333468d'); rv.after(s); s.querySelectorAll('a[href="#cena"]').forEach(a=>a.addEventListener('click',toCena)); tag(s,'C10 · nowa sekcja: wesele nie poczeka + terminy'); }
 
     // C2: zamknięcie strony z przyciskiem i P.S.
     { const s=document.createElement('section'); s.className='mk-c mk-close'; s.id='zapis';
