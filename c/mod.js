@@ -391,7 +391,7 @@
       if (tx) tx.innerHTML='<p>Długo w ogóle nie tańczyłem. Na imprezach stałem pod ścianą, a gdy ktoś wyciągał mnie na parkiet, mówiłem „zaraz przyjdę” i już nie przychodziłem.</p>'+
         '<p>Nie było mnie stać na lekcje, więc zacząłem uczyć się sam, w domu i bez partnerki. Wkurzało mnie, że w większości stylów partnerka musi znać kroki, żeby w ogóle dało się zatańczyć.</p>'+
         '<p>Poszedłem więc w drugą stronę. Wybierałem ruchy, które wyglądają efektownie, ale są na tyle proste, że zatańczę je z każdą dziewczyną. Ćwiczyłem w domu, a potem sprawdzałem je na imprezach. To był intensywny czas, imprez było sporo i każda była dla mnie poligonem.</p>'+
-        '<p>Po jakimś czasie ludzie zaczęli pytać, co to za taniec. Że zajebiście wygląda i że też tak by chcieli. Tak powstało Dance Control, a dziś mamy za sobą ponad 6500 przeszkolonych osób.</p>'+
+        '<p>Po jakimś czasie ludzie zaczęli pytać, co to za taniec. Że świetnie to wygląda i że też tak by chcieli. Tak powstało Dance Control, a dziś mamy za sobą ponad 6500 przeszkolonych osób.</p>'+
         '<p>Mnie zajęło to lata. Tobie wystarczą 2 dni: poznasz cały system, a Twoja trenerka przeprowadzi Cię przez każdy ruch. Nie musisz zostać mistrzem. Wystarczy, że wyjdziesz na parkiet i będziesz wiedział, co robić.</p>'+
         '<p class="mk-sign"><em>— Damian Myśliwy, twórca systemu Dance Control</em></p>';
       tag(k,'C13 · „Też stałem pod ścianą” – historia Damiana – podróż bohatera, krótka'); { const x=k.querySelector(':scope > .mk-tag'); if (x) x.style.top='60px'; } }
