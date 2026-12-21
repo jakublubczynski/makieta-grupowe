@@ -442,6 +442,10 @@
     // C19 (21.12): najpierw „Na czym polega system”, potem „Czy jest inna droga” + porównanie
     { const cs=sec('0ef232f'); const sys=cs&&cs.querySelector(':scope > .mk-sys'), mg=cs&&cs.querySelector(':scope > .mk-merged'); if (sys && mg) { mg.before(sys); cs.classList.add('mk-sys-first'); } }
 
+    // C20 (21.12): „Na czym polega system” jako osobna sekcja → film → „Czy jest inna droga” + porównanie
+    { const cs=sec('0ef232f'), sys=cs&&cs.querySelector(':scope > .mk-sys'), vid=sec('dfccfd4'), st=sec('1181023');
+      if (cs && sys && vid && st) { const w=document.createElement('section'); w.className='mk-sys-sec'; w.id='system'; w.appendChild(sys); st.after(w); w.after(vid); vid.after(cs); cs.classList.remove('mk-sys-first'); tag(w,'C20 · system jako osobna sekcja, potem film, potem porównanie'); } }
+
     // C2: zamknięcie strony z przyciskiem i P.S.
     { const s=document.createElement('section'); s.className='mk-c mk-close'; s.id='zapis';
       s.innerHTML='<div class="mk-in">'+HC('ZAPISZ SIĘ NA ','NAJBLIŻSZY WEEKEND','mk-hw-dark')+
