@@ -434,6 +434,10 @@
     // C17 (21.12): historia Damiana zaraz po problemie (model: problem → historia → rozwiązanie)
     { const pr=document.getElementById('problem'), st=sec('1181023'); if (pr && st) { pr.after(st); tagC(st,'C17 · historia przeniesiona zaraz po problemie'); } }
 
+    // C18 (21.12): cała strona w kolejności ustalonej z Jakubem (lista 1–17)
+    { const strip=root.querySelector(':scope > .mk-strip'); const seq=[document.getElementById('problem'), sec('1181023'), sec('0ef232f'), sec('dfccfd4'), sec('333468d'), sec('4bf64ee'), sec('72df6610'), document.getElementById('co-dostajesz'), sec('3be6b76'), sec('26e0f960'), document.getElementById('terminy'), sec('4700882')];
+      let ref=strip; if (ref) seq.forEach(el=>{ if (el) { ref.after(el); ref=el; } }); }
+
     // C2: zamknięcie strony z przyciskiem i P.S.
     { const s=document.createElement('section'); s.className='mk-c mk-close'; s.id='zapis';
       s.innerHTML='<div class="mk-in">'+HC('ZAPISZ SIĘ NA ','NAJBLIŻSZY WEEKEND','mk-hw-dark')+
