@@ -353,7 +353,7 @@
 
     // C7: problem klienta jego słowami, zaraz po filmie (cytaty z rozmów: persona Karola, sekcja 8)
     { const s=document.createElement('section'); s.className='mk-c mk-prob'; s.id='problem';
-      const q=['wszyscy tańczą, a ja wyglądam jak drewno','chciałbym się też bawić, a nie tylko patrzeć na innych.','żeby nie było głupio mi przed gośćmi na własnym weselu','mam problem z dobrym poprowadzeniem kobiety, tak żeby wiedziała, co ma robić','moja kobieta lubi tańczyć, a ja pójdę z nią i co będę siedział (…), ona będzie tańczyła z kim innym','na trzeźwo to nawet nie zejdę na parkiet.']; // 21.12: brzmienie cytatów od Jakuba
+      const q=['Na parkiecie jak wypiję to dużo potrafię, jak nie wypiję to nie potrafię nic.','moja partnerka nie chce ze mną tańczyć, bo mówi, że nie umiem.','Nawet gdy wychodzę na chwilę na parkiet dla żony, wszyscy się na mnie patrzą i uśmiechają.','to ostatnie wesele to była tragedia, dlatego też szukałem i was znalazłem','powtarzam te same ruchy, a czuję, że mógłbym więcej.','Nie wiem czy dobrze prowadzę, czy w ogóle prowadzę, czy to ona bardziej mnie prowadzi.']; // 21.12 v2: cytaty z rozmów Karola (glos-klienta.csv: R-0032, R-0062, R-0095, H-0030, R-0484, R-0222)
       s.innerHTML='<div class="mk-in">'+HC('ZNASZ TO ','Z PARKIETU?','mk-hw-dark')+'<p class="mk-prob-l">Tak mówią nam mężczyźni w rozmowach przed szkoleniem:</p><div class="mk-prob-g">'+q.map(x=>'<blockquote>„'+x+'”</blockquote>').join('')+'</div>'+
         '<p class="mk-prob-b">To nie znaczy, że nie masz talentu. Brakuje Ci prostego systemu: jak złapać rytm, co zrobić z nogami i rękami i jak poprowadzić partnerkę. <b>Tego uczymy w 2 dni.</b></p></div>';
       root.insertBefore(s, sec('4bf64ee')); tag(s,'C7 · nowa sekcja: problem słowami klientów'); }
@@ -387,13 +387,16 @@
 
     // C13: „Też miałem ten problem” – historia Damiana z webinaru Dance Control 2025 (transkrypcja z Dysku)
     { const k=sec('1181023'); const h=k&&k.querySelector('[data-id="0bc3e94"] .elementor-heading-title'); const tx=k&&k.querySelector('[data-id="229adbe"] .elementor-widget-container');
-      if (h) h.innerHTML='<span class="text">TEŻ MIAŁEM </span><span class="marked-container"><span class="marked">TEN PROBLEM<span class="arrow"></span></span></span>';
-      if (tx) tx.innerHTML='<p>Nazywam się <strong>Damian Myśliwy</strong> i założyłem <strong>Dance Control</strong>. Kiedyś myślałem, że jestem beznadziejny i że z tańcem trzeba się urodzić. Nie znałem żadnych kroków, obrotów ani figur. Zawsze byłem poza rytmem, ciągle powtarzałem to samo, tańczyłem sztywno i byłem spięty.</p>'+
-        '<p>Każda impreza była dla mnie frustrującym obowiązkiem. Na weselu, gdy partnerka ciągnęła mnie na parkiet, mówiłem: „Nie, dziękuję, zaraz przyjdę”. I to „zaraz” nigdy nie przychodziło.</p>'+
-        '<p>Jestem samoukiem. Chciałem wiedzieć, jak tańczyć solo i w parze, jak poprowadzić dziewczynę i być pewnym siebie gościem na parkiecie, więc <strong>stworzyłem system dla siebie</strong>. Ćwiczyłem sam, bez partnerki. Dlatego w systemie Dance Control to Ty prowadzisz, a partnerka nie musi znać żadnych kroków.</p>'+
-        '<p>Z czasem zaczęły do mnie podchodzić obce osoby i pytać, co to za taniec. Tak powstało Dance Control. Dziś tańczę od 18 lat, od ponad 12 lat uczę mężczyzn mojego systemu i przeszkoliliśmy już ponad 6500 osób.</p>'+
-        '<p>Co tydzień słyszę na szkoleniach: „jestem drewniakiem, mnie się nie da nauczyć”. Rozumiem to, bo <strong>sam byłem jednym z Was</strong>.</p>';
-      tag(k,'C13 · „Też miałem ten problem” – historia Damiana z webinaru 2025'); { const x=k.querySelector(':scope > .mk-tag'); if (x) x.style.top='60px'; } }
+      if (h) h.innerHTML='<span class="text">TEŻ STAŁEM </span><span class="marked-container"><span class="marked">POD ŚCIANĄ<span class="arrow"></span></span></span>';
+      if (tx) tx.innerHTML='<p>Nazywam się <strong>Damian Myśliwy</strong>. Dziś uczę mężczyzn tańczyć, ale przez lata byłem tym gościem, który stoi pod ścianą.</p>'+
+        '<p>Myślałem, że jestem beznadziejny i że z tańcem trzeba się urodzić. Nie znałem kroków, obrotów ani figur. Zawsze byłem poza rytmem, a kiedy już wyszedłem na parkiet, powtarzałem w kółko to samo, sztywno i spięty. Każda impreza była dla mnie smutnym obowiązkiem.</p>'+
+        '<p>Znasz to? Wesele, partnerka ciągnie Cię na parkiet, a Ty mówisz: „Nie, dziękuję, zaraz przyjdę”. U mnie to „zaraz” nigdy nie przychodziło.</p>'+
+        '<p>W końcu postanowiłem to zmienić. Nie było mnie stać na lekcje u instruktora, więc uczyłem się sam i <strong>zbudowałem system dla siebie</strong>: kilka prostych ruchów, które robią robotę, i prowadzenie, przy którym partnerka nie musi znać żadnych kroków. Ćwiczyłem sam, bez partnerki.</p>'+
+        '<p>Po jakimś czasie zaczęli do mnie podchodzić obcy ludzie i pytać, co to za taniec. Tak powstało Dance Control. Od ponad 12 lat uczę tego systemu innych. Przeszkoliliśmy już ponad 6500 osób, także Adriana Gorzyckiego, którego trzeba było wyciągać na parkiet siłą.</p>'+
+        '<p><strong>Nie musisz zostać mistrzem tańca.</strong> Wystarczy kilka ruchów, które opanujesz w 2 dni, i ta chwila, gdy widzisz uśmiech na jej twarzy i wiesz, co robisz.</p>'+
+        '<p>Co tydzień słyszę na sali: „jestem drewnem, mnie się nie da nauczyć”. Rozumiem to doskonale, bo <strong>sam byłem jednym z Was</strong>.</p>'+
+        '<p class="mk-sign"><em>— Damian Myśliwy, twórca systemu Dance Control</em></p>';
+      tag(k,'C13 · „Też stałem pod ścianą” – historia Damiana (webinar 2025 + Jakub)'); { const x=k.querySelector(':scope > .mk-tag'); if (x) x.style.top='60px'; } }
 
     // C2: zamknięcie strony z przyciskiem i P.S.
     { const s=document.createElement('section'); s.className='mk-c mk-close'; s.id='zapis';
