@@ -431,6 +431,9 @@
       }
       tag(k,'C13 · „Też stałem pod ścianą” – historia Damiana – podróż bohatera, krótka'); { const x=k.querySelector(':scope > .mk-tag'); if (x) x.style.top='60px'; } }
 
+    // C17 (21.12): historia Damiana zaraz po problemie (model: problem → historia → rozwiązanie)
+    { const pr=document.getElementById('problem'), st=sec('1181023'); if (pr && st) { pr.after(st); tagC(st,'C17 · historia przeniesiona zaraz po problemie'); } }
+
     // C2: zamknięcie strony z przyciskiem i P.S.
     { const s=document.createElement('section'); s.className='mk-c mk-close'; s.id='zapis';
       s.innerHTML='<div class="mk-in">'+HC('ZAPISZ SIĘ NA ','NAJBLIŻSZY WEEKEND','mk-hw-dark')+
