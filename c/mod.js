@@ -360,12 +360,12 @@
 
     // C8: na czym polega system (oferta Karola, sekcja 4) – w połączonej sekcji porównania
     { const cs=sec('0ef232f'); if (cs && !cs.querySelector('.mk-sys')) {
-        const pts=[['Wygląda efektownie','Ruchy są proste do zrobienia, ale wyglądają efektownie. Partnerka świetnie się bawi, a Ty czujesz się pewnie.'],
-          ['Na imprezę, nie na turniej','Uczysz się tańczyć tam, gdzie naprawdę tańczysz: na weselu, imprezie i w klubie. Do każdej muzyki, bez sztywnych zasad turniejowych.'],
-          ['Ty prowadzisz, ona nie musi znać kroków','To Ty prowadzisz, dlatego uczymy tylko mężczyzn. Partnerka nie musi nic umieć.'],
+        const pts=[['Prosty, a efektowny','Ruchy łatwe do zrobienia, które dobrze wyglądają. Partnerka świetnie się bawi, a Ty czujesz się pewnie.'],
+          ['Do każdej muzyki','Wesele, klub czy domówka: jeden system pasuje do każdej piosenki.'],
+          ['Ty prowadzisz','Uczymy tylko mężczyzn, bo to Ty prowadzisz. Partnerka nie musi nic umieć.'],
           ['MMA tańca','Najlepsze ruchy z różnych stylów połączone w jeden spójny system.'],
-          ['Szwedzki stół ruchów','Dostajesz figury w parze: obroty, przejścia i wychylenia. Wybierasz to, co lubisz, i łączysz w swoje sekwencje.']];
-        cs.insertAdjacentHTML('beforeend','<div class="mk-sys"><div class="mk-in">'+HC('NA CZYM POLEGA ','SYSTEM DANCE CONTROL','mk-hw-dark')+'<div class="mk-sys-l"><p>System tańca stworzony specjalnie z myślą o imprezach, weselach i klubach. Skupia się przede wszystkim na prowadzeniu partnerki, żebyś odnalazł się w każdych warunkach, na każdej imprezie i do każdej muzyki.</p><p>To takie <strong>MMA tańca</strong>: dostajesz uniwersalne kroki, figury i obroty, które łączysz w sekwencje.</p><p class="mk-sys-cel">A cel jest jeden: żebyś po prostu dobrze bawił się na imprezie i czuł satysfakcję.</p></div><div class="mk-sys-g">'+pts.map((x,i)=>'<div class="mk-sys-c"><em>'+(i+1)+'</em><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')+'</div></div></div>');
+          ['Szwedzki stół ruchów','Obroty, przejścia i wychylenia: wybierasz, co lubisz, i łączysz po swojemu.']];
+        cs.insertAdjacentHTML('beforeend','<div class="mk-sys"><div class="mk-in">'+HC('NA CZYM POLEGA ','SYSTEM DANCE CONTROL','mk-hw-dark')+'<div class="mk-sys-l"><p>Taniec stworzony na imprezy, a nie na turnieje.</p><p class="mk-sys-cel">Cel jest jeden: żebyś dobrze się bawił i czuł satysfakcję.</p></div><div class="mk-sys-g">'+pts.map((x,i)=>'<div class="mk-sys-c"><em>'+(i+1)+'</em><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')+'</div></div></div>');
         tagC(cs,'C8 · + na czym polega system'); } }
 
     // C10: „Wesele czy impreza nie poczekają” – po opiniach, z 3 najbliższymi terminami z WooCommerce
