@@ -793,3 +793,17 @@ i.mk-ico svg{width:100%;height:100%;display:block}
  .mk-now-t{min-width:0;flex:1 1 100%}.mk-now-btn{min-width:0;width:100%}
 }
 @media(max-width:899px){.mk-prob-g blockquote:nth-child(n+4){display:none}.mk-prob-g blockquote{padding:14px 16px}}
+/* C14 grafika przemiany kiedyś → dziś */
+.mk-ba{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.mk-ba-i{position:relative;margin:0;border-radius:16px;overflow:hidden;aspect-ratio:3/4.4;background:#000F2B}
+.mk-ba-i img{width:100%!important;height:100%!important;object-fit:cover;display:block;border-radius:0!important;max-width:none!important}
+.mk-ba-b img{object-position:40% 30%;filter:grayscale(.35) contrast(1.05)}
+.mk-ba-a img{object-position:44% 30%}
+.mk-ba-i figcaption{position:absolute;left:12px;bottom:12px;font:800 22px "Barlow Condensed",sans-serif;letter-spacing:.04em;padding:4px 12px;border-radius:8px}
+.mk-ba-b figcaption{background:#fff;color:#000F2B}
+.mk-ba-a figcaption{background:#F5C70F;color:#000F2B}
+.mk-ba-arrow{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:#F5C70F;color:#000F2B;font:800 28px/52px Poppins,sans-serif;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.25);z-index:2}
+@media(max-width:899px){.mk-ba{gap:8px}.mk-ba-i figcaption{font-size:17px;left:8px;bottom:8px;padding:3px 9px}.mk-ba-arrow{width:40px;height:40px;font-size:22px;line-height:40px}}
+.mk-ba-b img{object-position:22% 35%}
+.mk-ba-mirage img{object-position:0 0;transform:scale(1.14);transform-origin:20% 10%;filter:none}
+.mk-ba-sala img{object-position:52% 30%}
