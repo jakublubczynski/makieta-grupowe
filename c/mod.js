@@ -392,7 +392,7 @@
         '<p><strong>Ale na imprezach w ogóle nie tańczyłem.</strong></p>'+
         '<p>Bo co innego tańczyć solo, a co innego z dziewczyną na parkiecie. Stałem pod ścianą, a gdy ktoś wyciągał mnie do tańca, mówiłem „zaraz przyjdę” i oczywiście nie przychodziłem.</p>'+
         '<p>Na lekcje tańca w parze nie było mnie stać, więc i tego zacząłem uczyć się sam, w domu i bez partnerki. Strasznie wkurzało mnie, że w większości tradycyjnych stylów partnerka musi znać kroki, inaczej nic z tego nie wychodzi.</p>'+
-        '<p>Poszedłem więc w drugą stronę. Wybierałem ruchy, które wyglądają efektownie, ale są na tyle proste, że zatańczę je z każdą dziewczyną. Ćwiczyłem w domu, a sprawdzałem na imprezach. Po wyprowadzce od rodziców imprez było sporo, więc każda była dla mnie poligonem.</p>'+
+        '<p>Poszedłem więc w drugą stronę. Wybierałem ruchy, które wyglądają efektownie, ale są na tyle proste, że zatańczę je z każdą dziewczyną. Ćwiczyłem w domu, a każda impreza była dla mnie poligonem: sprawdzałem, co działa, a co nie.</p>'+
         '<p>Z czasem ludzie zaczęli podchodzić i pytać, co to za taniec. Że świetnie wygląda i też by tak chcieli.</p>'+
         '<p><strong>Tak powstało Dance Control.</strong></p>'+
         '<p>Od tego czasu minęło 14 lat, a my mamy za sobą ponad 6500 przeszkolonych osób.</p>'+
