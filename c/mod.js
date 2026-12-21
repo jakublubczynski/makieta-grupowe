@@ -401,7 +401,7 @@
       // C14: grafika przemiany – kiedyś (slajd 5 webinaru) → dziś (slajd 7 webinaru)
       const PO2=(new URLSearchParams(location.search)).get('po')!=='1'; /* 21.12: domyślnie wariant 3 (Jakub); ?po=1 = zdjęcie z klubu */ // wariant: „dziś” = selfie Damiana na sali podczas szkolenia
       const BA2=(new URLSearchParams(location.search)).get('ba')==='2'; // wariant: „kiedyś” = zdjęcie z Club Mirage
-      { const iw=k.querySelector('[data-id="74edde6"] .elementor-widget-container'); if (iw) iw.innerHTML='<div class="mk-ba"><figure class="mk-ba-i mk-ba-b'+(BA2?' mk-ba-mirage':'')+'"><img src="https://jakublubczynski.github.io/makieta-grupowe/c/kadry/'+(BA2?'damian_mirage.jpg':'damian_kiedys.jpg')+'" alt="Damian Myśliwy kiedyś"><figcaption>KIEDYŚ</figcaption></figure><span class="mk-ba-arrow" aria-hidden="true">→</span><figure class="mk-ba-i mk-ba-a'+(PO2?' mk-ba-sala':'')+'"><img src="https://jakublubczynski.github.io/makieta-grupowe/c/kadry/'+(PO2?'damian_sala.jpg':'damian_dzis.jpg')+'" alt="Damian Myśliwy dziś"><figcaption>DZIŚ</figcaption></figure></div>'; }
+      { const iw=k.querySelector('[data-id="74edde6"] .elementor-widget-container'); if (iw) iw.innerHTML='<div class="mk-ba"><figure class="mk-ba-i mk-ba-b'+(BA2?' mk-ba-mirage':'')+'"><img src="https://jakublubczynski.github.io/makieta-grupowe/c/kadry/'+(BA2?'damian_mirage.jpg':'damian_kiedys.jpg')+'" alt="Damian Myśliwy kiedyś"><figcaption>DAWNIEJ</figcaption></figure><span class="mk-ba-arrow" aria-hidden="true">→</span><figure class="mk-ba-i mk-ba-a'+(PO2?' mk-ba-sala':'')+'"><img src="https://jakublubczynski.github.io/makieta-grupowe/c/kadry/'+(PO2?'damian_sala.jpg':'damian_dzis.jpg')+'" alt="Damian Myśliwy dziś"><figcaption>DZIŚ</figcaption></figure></div>'; }
       // C15 (21.12): układ – nagłówek, pod nim grafika kiedyś → dziś, pod nią tekst (na komputerze w 2 kolumnach)
       // C16 (21.12): 4 układy do porównania – ?st=1 (domyślny) … ?st=4
       { const ST=(new URLSearchParams(location.search)).get('st')||'1'; const hw=k.querySelector('[data-id="0bc3e94"]'), imw=k.querySelector('[data-id="74edde6"]'), tw=k.querySelector('[data-id="229adbe"] .elementor-widget-container');
@@ -413,20 +413,20 @@
         if (ST==='2' && hw && imw && tw) { // oś czasu z góry na dół, zdjęcia na przemian lewo/prawo
           hide(k.querySelector('[data-id="b8ae7ef"]')); k.classList.add('mk-story');
           tw.innerHTML='<div class="mk-tl">'+
-            '<div class="mk-tl-row">'+fig('damian_kiedys.jpg','KIEDYŚ','mk-ba-b')+'<div class="mk-tl-t"><span class="mk-tl-l">1 · Pod ścianą</span><p>'+P[0]+'</p><p>'+P[1]+'</p><p>'+P[2]+'</p></div></div>'+
+            '<div class="mk-tl-row">'+fig('damian_kiedys.jpg','DAWNIEJ','mk-ba-b')+'<div class="mk-tl-t"><span class="mk-tl-l">1 · Pod ścianą</span><p>'+P[0]+'</p><p>'+P[1]+'</p><p>'+P[2]+'</p></div></div>'+
             '<div class="mk-tl-row mk-tl-rev">'+fig('damian_mirage.jpg','PRZEŁOM','mk-ba-mirage')+'<div class="mk-tl-t"><span class="mk-tl-l">2 · Własny system</span><p>'+P[3]+'</p><p>'+P[4]+'</p></div></div>'+
             '<div class="mk-tl-row">'+fig('damian_sala.jpg','DZIŚ','mk-ba-sala')+'<div class="mk-tl-t"><span class="mk-tl-l">3 · Dance Control</span><p>'+P[5]+'</p><p>'+P[6]+'</p><p>'+P[7]+'</p><p class="mk-tl-q">'+P[8]+'</p>'+sign+'</div></div></div>';
           imw.remove(); }
         if (ST==='3' && imw && tw) { // suwak przed/po + cytat + liczby po lewej, tekst po prawej
           const iw=imw.querySelector('.elementor-widget-container');
-          iw.innerHTML='<div class="mk-sl"><img class="mk-sl-a" src="'+I+'damian_sala.jpg" alt="Damian dziś"><div class="mk-sl-bw"><img class="mk-sl-b" src="'+I+'damian_kiedys.jpg" alt="Damian kiedyś"></div><span class="mk-sl-h"><i>‹ ›</i></span><span class="mk-sl-c mk-sl-cb">KIEDYŚ</span><span class="mk-sl-c mk-sl-ca">DZIŚ</span><input type="range" min="0" max="100" value="50" aria-label="Przesuń: kiedyś / dziś"></div>'+
+          iw.innerHTML='<div class="mk-sl"><img class="mk-sl-a" src="'+I+'damian_sala.jpg" alt="Damian dziś"><div class="mk-sl-bw"><img class="mk-sl-b" src="'+I+'damian_kiedys.jpg" alt="Damian kiedyś"></div><span class="mk-sl-h"><i>‹ ›</i></span><span class="mk-sl-c mk-sl-cb">DAWNIEJ</span><span class="mk-sl-c mk-sl-ca">DZIŚ</span><input type="range" min="0" max="100" value="50" aria-label="Przesuń: kiedyś / dziś"></div>'+
             '<p class="mk-sl-tip">Przesuń suwak, żeby zobaczyć przemianę</p><blockquote class="mk-pq">„Mnie dojście do tego zajęło lata. Tobie wystarczą 2 dni.”</blockquote><div class="mk-stats"><span><b>14</b> lat Dance Control</span><span><b>6500+</b> przeszkolonych</span></div>';
           const sl=iw.querySelector('.mk-sl'), r=sl.querySelector('input'), bw=sl.querySelector('.mk-sl-bw'), h=sl.querySelector('.mk-sl-h');
           const set=v=>{ bw.style.width=v+'%'; h.style.left=v+'%'; }; r.addEventListener('input',()=>set(r.value)); set(50);
           const bi=sl.querySelector('.mk-sl-b'); const fit=()=>{ bi.style.width=sl.clientWidth+'px'; }; fit(); addEventListener('resize',fit); new ResizeObserver(fit).observe(sl); }
         if (ST==='4' && imw) { // pionowo: kiedyś na górze → dziś na dole, obok tekst
           const iw=imw.querySelector('.elementor-widget-container');
-          iw.innerHTML='<div class="mk-vb">'+fig('damian_kiedys.jpg','KIEDYŚ','mk-ba-b')+'<span class="mk-vb-arrow" aria-hidden="true">↓</span>'+fig('damian_sala.jpg','DZIŚ','mk-ba-sala')+'</div>'; }
+          iw.innerHTML='<div class="mk-vb">'+fig('damian_kiedys.jpg','DAWNIEJ','mk-ba-b')+'<span class="mk-vb-arrow" aria-hidden="true">↓</span>'+fig('damian_sala.jpg','DZIŚ','mk-ba-sala')+'</div>'; }
       }
       tag(k,'C13 · „Też stałem pod ścianą” – historia Damiana – podróż bohatera, krótka'); { const x=k.querySelector(':scope > .mk-tag'); if (x) x.style.top='60px'; } }
 
