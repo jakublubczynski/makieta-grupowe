@@ -700,3 +700,12 @@ i.mk-ico svg{width:100%;height:100%;display:block}
 .mk-jwe-hw{margin:0!important;width:auto!important;max-width:none!important;text-align:left}
 .mk-jwe-hw .elementor-heading-title{text-align:left!important}
 .mk-jwe-hw .text,.mk-jw-g .mk-jwe-hw .text{color:#fff!important}
+
+/* 21.12: wariant E — więcej przestrzeni w pierwszej sekcji */
+.mk-w-e .mk-incl2{font:400 15px/1.5 Poppins,sans-serif;color:rgba(255,255,255,.78);margin:22px 0 18px;max-width:640px}
+.mk-w-e .mk-li{font-size:18px;margin:8px 0}
+.mk-w-e .mk-offer{margin-bottom:28px!important}
+.mk-w-e .mk-micro{font-size:14px!important;opacity:.75;margin-top:18px!important}
+@media(max-width:899px){.mk-w-e .mk-incl2{font-size:14px;margin:16px 0 12px}.mk-w-e .mk-li{font-size:15px;margin:6px 0}.mk-w-e .mk-offer{margin-bottom:20px!important}}
+.mk-w-e .mk-hot{color:#F5C70F;font-weight:600}
+@media(max-width:899px){.mk-w-e .mk-sep{display:none}.mk-w-e .mk-hot{display:block;padding-left:26px}}
