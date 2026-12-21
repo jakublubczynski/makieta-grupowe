@@ -447,7 +447,7 @@
       if (cs && sys && vid && st) { const w=document.createElement('section'); w.className='mk-sys-sec'; w.id='system'; w.appendChild(sys); st.after(w); w.after(vid); vid.after(cs); cs.classList.remove('mk-sys-first'); tag(w,'C20 · system jako osobna sekcja, potem film, potem porównanie'); } }
 
     // C21 (21.12): 4 warianty sekcji „Jak wygląda szkolenie” – ?jv=1…4 (bez parametru zostaje obecny)
-    { const JV=(new URLSearchParams(location.search)).get('jv'); const vs=sec('dfccfd4');
+    { const JV=(new URLSearchParams(location.search)).get('jv')||'4'; /* 21.12: Jakub wybrał wariant 4 */ const vs=sec('dfccfd4');
       if (JV && vs) {
         [...vs.children].forEach(c=>{ if(!c.classList.contains('mk-tag')) c.style.display='none'; });
         const TH='https://i.ytimg.com/vi/XLOfMUPUQSQ/maxresdefault.jpg';
