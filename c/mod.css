@@ -914,3 +914,6 @@ i.mk-ico svg{width:100%;height:100%;display:block}
  .mk-v2-3 .mk-v2-vid{aspect-ratio:4/5;max-height:none}.mk-v2-t{top:6%}.mk-v2-ts{font-size:14px}
  .mk-v2-steps{grid-template-columns:minmax(0,1fr);gap:8px}
 }
+/* 21.12: oddech na końcu sekcji porównania (żółta karta nie dotyka krawędzi) */
+[data-id="0ef232f"]{padding-bottom:80px!important}
+@media(max-width:899px){[data-id="0ef232f"]{padding-bottom:48px!important}}
