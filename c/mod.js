@@ -377,6 +377,11 @@
         '<div class="mk-now-g">'+tt.map(x=>'<a href="#cena" class="mk-now-t"><b>'+x.l+'</b><span>'+(x.n?'zostały '+x.n+' '+pl(x.n):'wolne miejsca')+'</span></a>').join('')+'</div><a href="#cena" class="mk-btn mk-now-btn">Wybierz termin i zapisz się</a></div>';
       const rv=sec('333468d'); rv.after(s); s.querySelectorAll('a[href="#cena"]').forEach(a=>a.addEventListener('click',toCena)); tag(s,'C10 · nowa sekcja: wesele nie poczeka + terminy'); }
 
+    // C11: spójne liczby – 6500 przeszkolonych (gwarancja) i 18 lat tańca (Kim jestem); tekst ma &nbsp;, więc regex z \s|&nbsp;
+    { const fx=(id,re,to)=>{ const el=root.querySelector('[data-id="'+id+'"]'); if (el) el.querySelectorAll('p').forEach(p=>{ if (re.test(p.innerHTML)) p.innerHTML=p.innerHTML.replace(re,to); }); };
+      fx('229adbe',/Tańczę od(?:&nbsp;|\s)+ponad(?:&nbsp;|\s)+1\d(?:&nbsp;|\s)+lat/,'Tańczę od 18 lat');
+      fx('bfffa17',/grubo(?:&nbsp;|\s)+ponad(?:&nbsp;|\s)+5(?:&nbsp;|\s)?000/,'ponad 6500 osób'); }
+
     // C2: zamknięcie strony z przyciskiem i P.S.
     { const s=document.createElement('section'); s.className='mk-c mk-close'; s.id='zapis';
       s.innerHTML='<div class="mk-in">'+HC('ZAPISZ SIĘ NA ','NAJBLIŻSZY WEEKEND','mk-hw-dark')+
