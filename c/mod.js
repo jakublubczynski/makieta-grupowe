@@ -388,15 +388,12 @@
     // C13: „Też miałem ten problem” – historia Damiana z webinaru Dance Control 2025 (transkrypcja z Dysku)
     { const k=sec('1181023'); const h=k&&k.querySelector('[data-id="0bc3e94"] .elementor-heading-title'); const tx=k&&k.querySelector('[data-id="229adbe"] .elementor-widget-container');
       if (h) h.innerHTML='<span class="text">TEŻ STAŁEM </span><span class="marked-container"><span class="marked">POD ŚCIANĄ<span class="arrow"></span></span></span>';
-      if (tx) tx.innerHTML='<p>Nazywam się <strong>Damian Myśliwy</strong>. Dziś uczę mężczyzn tańczyć, ale przez lata byłem tym gościem, który stoi pod ścianą. Myślałem, że jestem beznadziejny i że z tańcem trzeba się urodzić. Nie znałem kroków, obrotów ani figur. Zawsze byłem poza rytmem.</p>'+
-        '<p>Znasz to? Wesele, partnerka ciągnie Cię na parkiet, a Ty mówisz: „Nie, dziękuję, zaraz przyjdę”. U mnie to „zaraz” nigdy nie przychodziło. Każda impreza była dla mnie smutnym obowiązkiem.</p>'+
-        '<p>W końcu postanowiłem to zmienić. Nie było mnie stać na lekcje u instruktora, więc nie miałem nikogo, kto pokazałby mi drogę. Uczyłem się sam, bez partnerki, metodą prób i błędów.</p>'+
-        '<p>Odrzuciłem wszystko, co skomplikowane, i <strong>zbudowałem system dla siebie</strong>: kilka prostych ruchów, które robią robotę, i prowadzenie, przy którym partnerka nie musi znać żadnych kroków.</p>'+
-        '<p>Po jakimś czasie zaczęli do mnie podchodzić obcy ludzie i pytać, co to za taniec. Tak powstało Dance Control. Od ponad 12 lat uczę tego systemu innych. Przeszkoliliśmy już ponad 6500 osób, także Adriana Gorzyckiego, którego trzeba było wyciągać na parkiet siłą.</p>'+
-        '<p>Ja szedłem tą drogą latami, sam. <strong>Ty nie musisz.</strong> W 2 dni poznasz mój system, a Twoja trenerka przeprowadzi Cię przez każdy ruch, aż wejdzie Ci w nogi. Nie musisz zostać mistrzem tańca. Wystarczy kilka ruchów i ta chwila, gdy widzisz uśmiech na jej twarzy i wiesz, co robisz.</p>'+
-        '<p>Możesz też zostać pod ścianą na kolejnym weselu. Co tydzień słyszę na sali: „jestem drewnem, mnie się nie da nauczyć”. Rozumiem to doskonale, bo <strong>sam byłem jednym z Was</strong>.</p>'+
+      if (tx) tx.innerHTML='<p>Przez lata byłem tym gościem, który stoi pod ścianą. Nie znałem kroków ani figur, zawsze byłem poza rytmem. Gdy na imprezach wyciągali mnie na parkiet, mówiłem: „Zaraz przyjdę”. I nigdy nie przychodziłem.</p>'+
+        '<p>Nie było mnie stać na instruktora, więc uczyłem się sam, bez partnerki. Odrzuciłem wszystko, co skomplikowane, i <strong>zbudowałem system dla siebie</strong>: kilka prostych ruchów, które robią robotę, i prowadzenie, przy którym partnerka nie musi znać kroków.</p>'+
+        '<p>Z czasem obcy ludzie zaczęli pytać, co to za taniec. Tak powstało Dance Control. Przeszkoliliśmy już ponad 6500 osób.</p>'+
+        '<p>Ja szedłem tą drogą latami, sam. <strong>Ty nie musisz.</strong> W 2 dni poznasz mój system, a Twoja trenerka przeprowadzi Cię przez każdy ruch. Nie musisz zostać mistrzem. Wystarczy, że zobaczysz uśmiech na jej twarzy i będziesz wiedział, co robisz.</p>'+
         '<p class="mk-sign"><em>— Damian Myśliwy, twórca systemu Dance Control</em></p>';
-      tag(k,'C13 · „Też stałem pod ścianą” – historia Damiana – podróż bohatera'); { const x=k.querySelector(':scope > .mk-tag'); if (x) x.style.top='60px'; } }
+      tag(k,'C13 · „Też stałem pod ścianą” – historia Damiana – podróż bohatera, krótka'); { const x=k.querySelector(':scope > .mk-tag'); if (x) x.style.top='60px'; } }
 
     // C2: zamknięcie strony z przyciskiem i P.S.
     { const s=document.createElement('section'); s.className='mk-c mk-close'; s.id='zapis';
