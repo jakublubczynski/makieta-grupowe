@@ -194,13 +194,16 @@
 
     { const dk=sec('4bf64ee'); if (dk) { dk.classList.add('mk-dk');
         ['bf5101a','c06572c','6cc8bb1','7b9a2d0','083b05f','1be5282'].forEach(id=>{ const w=dk.querySelector('[data-id="'+id+'"]'); if(w) w.style.display='none'; });
-        const ico=['💍','🪵','💃','🪩','🚗'];
-        const pts=[['Masz wesele za kilka tygodni','Zdążysz, bo wystarczy jeden weekend.'],
+        // C26: nowa treść „Dla kogo” (21.12.2026)
+        const ico=['💍','🪵','🔁','⏳','💃','🚗'];
+        const pts=[['Masz wesele albo imprezę za kilka tygodni','Zdążysz, bo wystarczy jeden weekend.'],
           ['Nigdy nie tańczyłeś i czujesz się jak drewno','Zaczynamy od zera: od rytmu i podstawowego kroku.'],
-          ['Nie masz partnerki','Każdy tańczy z własną trenerką przez całe szkolenie.'],
-          ['Chcesz pewnie wyjść na parkiet w klubie lub na evencie','Dostaniesz zestaw ruchów, które połączysz do każdej muzyki.'],
-          ['Przyjeżdżają do nas mężczyźni z całej Polski','Zamiast jeździć na zajęcia co tydzień przez kilka miesięcy, przyjeżdżasz raz i masz temat tańca z głowy.']];
+          ['Tańczysz, ale ciągle te same ruchy','Nauczysz się prowadzić partnerkę i płynnie łączyć nowe ruchy.'],
+          ['Myślisz, że jesteś za stary na naukę','Wiek nie ma znaczenia. Trenerka pokazuje każdy ruch tyle razy, ile potrzebujesz.'],
+          ['Przyjdziesz sam, bez partnerki','Nie potrzebujesz pary: każdy tańczy z własną trenerką przez całe szkolenie.'],
+          ['Mieszkasz daleko od Warszawy','Przyjeżdżają do nas mężczyźni z całej Polski. Przyjeżdżasz raz, na jeden weekend, zamiast jeździć na zajęcia co tydzień przez kilka miesięcy.']];
         const h=dk.querySelector('[data-id="ff225c0"]');
+        { const ht=h&&h.querySelector('.elementor-heading-title > .text'); if (ht) ht.textContent=' JEST TO SZKOLENIE'; }
         if (h) h.insertAdjacentHTML('afterend','<ul class="mk-dk-list">'+pts.map((p,i)=>'<li><i class="mk-dk-ico">'+ico[i]+'</i><div><b>'+p[0]+'</b><span>'+p[1]+'</span></div></li>').join('')+'</ul>');
         { const dkv=new URLSearchParams(location.search).get('dk') || '2'; const im=dk.querySelector('[data-id="8a3abd5"] img');
           if (dkv && im) { im.removeAttribute('srcset'); im.removeAttribute('sizes'); im.src='https://jakublubczynski.github.io/makieta-grupowe/c/kadry/dk_'+dkv+'.jpg'; dk.classList.add('mk-dk-photo'); } }
