@@ -388,14 +388,12 @@
     // C13: „Też miałem ten problem” – historia Damiana z webinaru Dance Control 2025 (transkrypcja z Dysku)
     { const k=sec('1181023'); const h=k&&k.querySelector('[data-id="0bc3e94"] .elementor-heading-title'); const tx=k&&k.querySelector('[data-id="229adbe"] .elementor-widget-container');
       if (h) h.innerHTML='<span class="text">TEŻ STAŁEM </span><span class="marked-container"><span class="marked">POD ŚCIANĄ<span class="arrow"></span></span></span>';
-      if (tx) tx.innerHTML='<p>Od dziecka byłem samoukiem. Oglądałem po kilkadziesiąt razy filmy o tańcu typu „Step Up” i powtarzałem w kółko, żeby się nauczyć. Tańczyłem popping, locking, hip-hop. Jak na amatora szło mi to całkiem nieźle.</p>'+
-        '<p>Ale na imprezach? W ogóle nie tańczyłem.</p>'+
-        '<p>Stałem pod ścianą, a gdy ktoś wyciągał mnie na parkiet, mówiłem „zaraz przyjdę” i już nie przychodziłem.</p>'+
-        '<p>Nie było mnie stać na lekcje, więc tańca w parze też zacząłem uczyć się sam, w domu i bez partnerki. Wkurzało mnie, że w większości stylów partnerka musi znać kroki, żeby w ogóle dało się zatańczyć.</p>'+
-        '<p>Poszedłem więc w drugą stronę. Wybierałem ruchy, które wyglądają efektownie, ale są na tyle proste, że zatańczę je z każdą dziewczyną. Ćwiczyłem w domu, a potem sprawdzałem je na imprezach. To był intensywny czas, po wyprowadzce od rodziców imprez było sporo i każda była dla mnie poligonem.</p>'+
-        '<p>Po jakimś czasie ludzie zaczęli pytać, co to za taniec. Że świetnie to wygląda i że też tak by chcieli. Tak powstało Dance Control.</p>'+
-        '<p>Od tego czasu minęło 14 lat, a my mamy za sobą ponad 6500 przeszkolonych osób.</p>'+
-        '<p>Mnie zajęło to lata. Tobie wystarczą 2 dni: poznasz cały system, a Twoja trenerka przeprowadzi Cię przez każdy ruch. Nie musisz zostać mistrzem. Wystarczy, że wyjdziesz na parkiet i będziesz wiedział, co robić.</p>'+
+      if (tx) tx.innerHTML='<p>Od dziecka byłem samoukiem. Filmy o tańcu typu „Step Up” oglądałem po kilkadziesiąt razy i powtarzałem ruchy, aż wychodziły. Tańczyłem popping, locking i hip-hop. Jak na amatora całkiem nieźle.</p>'+
+        '<p>Ale na imprezach? Tam w ogóle nie tańczyłem. Bo co innego tańczyć solo, a co innego z dziewczyną na parkiecie. Stałem pod ścianą, a gdy ktoś wyciągał mnie do tańca, mówiłem „zaraz przyjdę” i już nie przychodziłem.</p>'+
+        '<p>Na lekcje tańca w parze nie było mnie stać, więc i tego zacząłem uczyć się sam, w domu i bez partnerki. Szybko zobaczyłem, co mnie wkurza: w większości stylów partnerka musi znać kroki, inaczej nic z tego nie wychodzi.</p>'+
+        '<p>Poszedłem więc w drugą stronę. Wybierałem ruchy, które wyglądają efektownie, ale są na tyle proste, że zatańczę je z każdą dziewczyną. Ćwiczyłem w domu, a sprawdzałem na imprezach. Po wyprowadzce od rodziców imprez było sporo, więc każda była dla mnie poligonem.</p>'+
+        '<p>Z czasem ludzie zaczęli podchodzić i pytać, co to za taniec. Że świetnie wygląda i że też by tak chcieli. Tak powstało Dance Control. Od tego czasu minęło 14 lat, a my mamy za sobą ponad 6500 przeszkolonych osób.</p>'+
+        '<p>Mnie dojście do tego zajęło lata. Tobie wystarczą 2 dni: poznasz cały system, a Twoja trenerka przeprowadzi Cię przez każdy ruch. Nie musisz zostać mistrzem. Wystarczy, że wyjdziesz na parkiet i będziesz wiedział, co robić.</p>'+
         '<p class="mk-sign"><em>— Damian Myśliwy, twórca systemu Dance Control</em></p>';
       // C14: grafika przemiany – kiedyś (slajd 5 webinaru) → dziś (slajd 7 webinaru)
       const PO2=(new URLSearchParams(location.search)).get('po')!=='1'; /* 21.12: domyślnie wariant 3 (Jakub); ?po=1 = zdjęcie z klubu */ // wariant: „dziś” = selfie Damiana na sali podczas szkolenia
@@ -412,14 +410,14 @@
         if (ST==='2' && hw && imw && tw) { // oś czasu z góry na dół, zdjęcia na przemian lewo/prawo
           hide(k.querySelector('[data-id="b8ae7ef"]')); k.classList.add('mk-story');
           tw.innerHTML='<div class="mk-tl">'+
-            '<div class="mk-tl-row">'+fig('damian_kiedys.jpg','KIEDYŚ','mk-ba-b')+'<div class="mk-tl-t"><span class="mk-tl-l">1 · Pod ścianą</span><p>'+P[0]+'</p><p>'+P[1]+'</p><p>'+P[2]+'</p></div></div>'+
-            '<div class="mk-tl-row mk-tl-rev">'+fig('damian_mirage.jpg','PRZEŁOM','mk-ba-mirage')+'<div class="mk-tl-t"><span class="mk-tl-l">2 · Własny system</span><p>'+P[3]+'</p><p>'+P[4]+'</p></div></div>'+
-            '<div class="mk-tl-row">'+fig('damian_sala.jpg','DZIŚ','mk-ba-sala')+'<div class="mk-tl-t"><span class="mk-tl-l">3 · Dance Control</span><p>'+P[5]+'</p><p>'+P[6]+'</p><p class="mk-tl-q">'+P[7]+'</p>'+sign+'</div></div></div>';
+            '<div class="mk-tl-row">'+fig('damian_kiedys.jpg','KIEDYŚ','mk-ba-b')+'<div class="mk-tl-t"><span class="mk-tl-l">1 · Pod ścianą</span><p>'+P[0]+'</p><p>'+P[1]+'</p></div></div>'+
+            '<div class="mk-tl-row mk-tl-rev">'+fig('damian_mirage.jpg','PRZEŁOM','mk-ba-mirage')+'<div class="mk-tl-t"><span class="mk-tl-l">2 · Własny system</span><p>'+P[2]+'</p><p>'+P[3]+'</p></div></div>'+
+            '<div class="mk-tl-row">'+fig('damian_sala.jpg','DZIŚ','mk-ba-sala')+'<div class="mk-tl-t"><span class="mk-tl-l">3 · Dance Control</span><p>'+P[4]+'</p><p class="mk-tl-q">'+P[5]+'</p>'+sign+'</div></div></div>';
           imw.remove(); }
         if (ST==='3' && imw && tw) { // suwak przed/po + cytat + liczby po lewej, tekst po prawej
           const iw=imw.querySelector('.elementor-widget-container');
           iw.innerHTML='<div class="mk-sl"><img class="mk-sl-a" src="'+I+'damian_sala.jpg" alt="Damian dziś"><div class="mk-sl-bw"><img class="mk-sl-b" src="'+I+'damian_kiedys.jpg" alt="Damian kiedyś"></div><span class="mk-sl-h"><i>‹ ›</i></span><span class="mk-sl-c mk-sl-cb">KIEDYŚ</span><span class="mk-sl-c mk-sl-ca">DZIŚ</span><input type="range" min="0" max="100" value="50" aria-label="Przesuń: kiedyś / dziś"></div>'+
-            '<p class="mk-sl-tip">Przesuń suwak, żeby zobaczyć przemianę</p><blockquote class="mk-pq">„Mnie zajęło to lata. Tobie wystarczą 2 dni.”</blockquote><div class="mk-stats"><span><b>14</b> lat Dance Control</span><span><b>6500+</b> przeszkolonych</span></div>';
+            '<p class="mk-sl-tip">Przesuń suwak, żeby zobaczyć przemianę</p><blockquote class="mk-pq">„Mnie dojście do tego zajęło lata. Tobie wystarczą 2 dni.”</blockquote><div class="mk-stats"><span><b>14</b> lat Dance Control</span><span><b>6500+</b> przeszkolonych</span></div>';
           const sl=iw.querySelector('.mk-sl'), r=sl.querySelector('input'), bw=sl.querySelector('.mk-sl-bw'), h=sl.querySelector('.mk-sl-h');
           const set=v=>{ bw.style.width=v+'%'; h.style.left=v+'%'; }; r.addEventListener('input',()=>set(r.value)); set(50);
           const bi=sl.querySelector('.mk-sl-b'); const fit=()=>{ bi.style.width=sl.clientWidth+'px'; }; fit(); addEventListener('resize',fit); new ResizeObserver(fit).observe(sl); }
