@@ -480,6 +480,22 @@
     // C23 (21.12): zdanie gwarancji w porównaniu (Jakub)
     { const cs=sec('0ef232f'); if (cs) cs.querySelectorAll('h1,h2,h3,h4,h5,h6,p,span,div').forEach(e=>{ if (e.children.length===0 && /Otrzymujesz gwarancję satysfakcji lub zwrot pieniędzy/.test(e.textContent)) e.textContent='Zadowolenie albo zwrot pieniędzy. Ryzyko jest po naszej stronie.'; }); }
 
+    // C24 (21.12): siatka opinii z Google zamiast karuzeli (cytaty dosłownie z profilu Google, odczyt 21.12.2026)
+    { const rv=sec('333468d'); const car=rv&&rv.querySelector(':scope > .elementor-container'); const pp=rv&&rv.querySelector('.mk-pp');
+      if (rv && car && pp) { car.style.display='none';
+        const G=[['Damian Dunaj','Super podejście prowadzących i niesamowita atmosfera, w której przyjemnie i łatwo przebiega nauka. Dwa dni wystarczą, żeby dostrzec ogromne efekty w tańcu, a przy tym też w pewności siebie. Naprawdę bardzo polecam!'],
+          ['Adam Boguski','Polecam! świetnie prowadzone zajęcia. Bardzo intensywny, po jego zakończeniu nie bylem w stanie już myśleć, a mimo to po kilku dniach doskonale wszystko dalej pamiętałem. Gorąco polecam jako formę nauki, ale też zabawy!'],
+          ['Jonatan Mazurkiewicz','W dwa dni doszlifowałem swoje zdolności tańca solo do etapu na którym można czuć się pewnie oraz nabyłem od podstaw umiejętność tańca z partnerką na niezłym poziomie. Szybko i skutecznie - polecam'],
+          ['Jan Paca','Świetny kurs uczący dużo w praktyce i teorii, łącznie z tymi bardziej eterycznymi rzeczami, jak wyczucie rytmu i prosty sposób zapraszania ludzi do tańca. Nie obiegło się bez szczegółów i po zakończeniu czuję się jakbym miał kompletną paczkę na jakikolwiek parkiet.'],
+          ['Maciej Lazurko','Szczerze polecam! Damian robi super robotę. Szkolenie jest intensywne i nie wiadomo kiedy mija te 5 godzin w ciągu dnia. Dostałem dużo praktycznej wiedzy i świetnie się przy tym bawiłem :-)'],
+          ['Łukasz Jankowski','Świetnie spędzone dwa dni, był wycisk, pot i łzy ale było warto. Dziękuję Damianowi i całemu zespołowi za świetne przyjęcie i wspaniałą atmosferę w trakcie całego kursu. PS: dzięki też za dodatkowy kurs online do ćwiczeń w domu. Do zobaczenia !']];
+        const gsvg='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.2C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.9l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>';
+        const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+        pp.insertAdjacentHTML('afterend','<div class="mk-gr"><div class="mk-in"><div class="mk-gr-top"><span class="mk-gr-badge">'+gsvg+'<b>4,8</b><span class="mk-gr-st">★★★★★</span><span>124 opinie w Google</span></span><span class="mk-gr-badge mk-gr-fb"><b>98%</b><span>poleca na Facebooku · 113 opinii</span></span></div>'+
+          '<div class="mk-gr-g">'+G.map(g=>'<figure class="mk-gr-c"><div class="mk-gr-h"><span class="mk-gr-av">'+g[0].charAt(0)+'</span><span><b>'+esc(g[0])+'</b><span class="mk-gr-st">★★★★★</span></span>'+gsvg+'</div><blockquote>„'+esc(g[1])+'”</blockquote></figure>').join('')+'</div>'+
+          '<div class="mk-gr-more"><a href="https://www.google.com/maps/place/?q=place_id:ChIJuR5Vp-jNHkcRwdPRkrlOAbg" target="_blank" rel="noopener" class="mk-gr-btn">Zobacz wszystkie 124 opinie w Google</a></div></div></div>');
+        tagC(rv,'C24 · siatka opinii z Google zamiast karuzeli'); } }
+
     // C2: zamknięcie strony z przyciskiem i P.S.
     { const s=document.createElement('section'); s.className='mk-c mk-close'; s.id='zapis';
       s.innerHTML='<div class="mk-in">'+HC('ZAPISZ SIĘ NA ','NAJBLIŻSZY WEEKEND','mk-hw-dark')+
