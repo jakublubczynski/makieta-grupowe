@@ -446,6 +446,34 @@
     { const cs=sec('0ef232f'), sys=cs&&cs.querySelector(':scope > .mk-sys'), vid=sec('dfccfd4'), st=sec('1181023');
       if (cs && sys && vid && st) { const w=document.createElement('section'); w.className='mk-sys-sec'; w.id='system'; w.appendChild(sys); st.after(w); w.after(vid); vid.after(cs); cs.classList.remove('mk-sys-first'); tag(w,'C20 · system jako osobna sekcja, potem film, potem porównanie'); } }
 
+    // C21 (21.12): 4 warianty sekcji „Jak wygląda szkolenie” – ?jv=1…4 (bez parametru zostaje obecny)
+    { const JV=(new URLSearchParams(location.search)).get('jv'); const vs=sec('dfccfd4');
+      if (JV && vs) {
+        [...vs.children].forEach(c=>{ if(!c.classList.contains('mk-tag')) c.style.display='none'; });
+        const TH='https://i.ytimg.com/vi/XLOfMUPUQSQ/maxresdefault.jpg';
+        const vid=(extra)=>'<button class="mk-v2-vid" type="button" aria-label="Odtwórz film: jak wygląda szkolenie"><span class="mk-v2-th" style="background-image:url('+TH+')"></span>'+(extra||'')+'<span class="mk-v2-play"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#F5C70F"/><path d="M26 20.8v22.4c0 1.3 1.5 2.1 2.6 1.3l15-11.2c.9-.6.9-1.9 0-2.6l-15-11.2c-1.1-.8-2.6 0-2.6 1.3z" fill="#000F2B"/></svg><em>6 min</em></span></button>';
+        const stats='<div class="mk-v2-stats"><span><b>★ 4,8</b> w Google · 124 opinie</span><span><b>6500+</b> przeszkolonych</span><span><b>2 dni · 10 h</b> na sali z trenerką</span></div>';
+        const cta='<a href="#cena" class="mk-btn mk-v2-btn">Wybierz termin i zapisz się</a><p class="mk-v2-info">📅 Najbliższy termin: <b>9–10 stycznia 2027</b> · <span class="mk-hot">zostały 3 miejsca</span></p>';
+        const sub='Zobacz cały weekend od środka: zajęcia, postępy i opinie kursantów po 2 dniach.';
+        const list='<ul class="mk-v2-list"><li>jak wygląda pierwszy dzień: od zera do tańca w parze</li><li>jak trenerki pracują z każdym kursantem</li><li>co mówią kursanci po 2 dniach</li></ul>';
+        let html='';
+        if (JV==='1') html='<div class="mk-in mk-v2 mk-v2-1">'+HC('JAK WYGLĄDA ','SZKOLENIE')+'<p class="mk-v2-sub">'+sub+'</p>'+vid()+stats+'<div class="mk-v2-c">'+cta+'</div></div>';
+        if (JV==='2') html='<div class="mk-in mk-v2 mk-v2-2"><div class="mk-v2-l">'+vid()+'</div><div class="mk-v2-r">'+HC('JAK WYGLĄDA ','SZKOLENIE')+'<p class="mk-v2-k">W 6 minut zobaczysz:</p>'+list+stats+cta+'</div></div>';
+        if (JV==='3') html='<div class="mk-v2 mk-v2-3">'+vid('<span class="mk-v2-ov"></span><span class="mk-v2-t">'+HC('JAK WYGLĄDA ','SZKOLENIE','mk-hw-dark')+'<span class="mk-v2-ts">'+sub+'</span></span>')+'<div class="mk-v2-band"><div class="mk-in">'+stats+cta+'</div></div></div>';
+        if (JV==='4') html='<div class="mk-in mk-v2 mk-v2-4"><p class="mk-eyebrow">System w praktyce</p>'+HC('CHCESZ ZOBACZYĆ, ','JAK TO WYGLĄDA?')+'<p class="mk-v2-sub">Tak wygląda szkolenie grupowe Dance Control: od pierwszych kroków do tańca w parze w 2 dni.</p>'+vid()+'<div class="mk-v2-steps"><div><b>Dzień 1</b><span>od zera do tańca w parze</span></div><div><b>Trenerki</b><span>pracują z każdym kursantem</span></div><div><b>Po 2 dniach</b><span>co mówią kursanci</span></div></div><div class="mk-v2-c">'+cta+'</div></div>';
+        vs.insertAdjacentHTML('beforeend','<div class="mk-v2w mk-v2w-'+JV+'">'+html+'</div>'); vs.classList.add('mk-v2sec','mk-v2sec-'+JV);
+        vs.querySelectorAll('.mk-v2w a[href="#cena"]').forEach(a=>a.addEventListener('click',toCena));
+        const b=vs.querySelector('.mk-v2-vid'); b.addEventListener('click',()=>{ if (b.querySelector('iframe')) return; const orig=b.innerHTML;
+          b.innerHTML='<iframe src="https://www.youtube.com/embed/XLOfMUPUQSQ?autoplay=1&rel=0&modestbranding=1&playsinline=1&end=360&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>'; b.classList.add('mk-playing');
+          const fr=b.querySelector('iframe'); const hello=()=>{ try{ fr.contentWindow.postMessage(JSON.stringify({event:'listening',id:'mk-v2',channel:'widget'}),'*'); }catch(_){} };
+          fr.addEventListener('load',()=>{ hello(); let n=0; const t=setInterval(()=>{ hello(); if(++n>10) clearInterval(t); },500); });
+          const onMsg=ev=>{ try{ if(!/youtube\.com$/.test(new URL(ev.origin).hostname) || ev.source!==fr.contentWindow) return; }catch(_){ return; } let d; try{ d=JSON.parse(ev.data); }catch(_){ return; }
+            const st2 = d.event==='onStateChange' ? d.info : (d.event==='infoDelivery' && d.info && d.info.playerState!==undefined ? d.info.playerState : null);
+            if (st2===0) { removeEventListener('message',onMsg); b.innerHTML=orig; b.classList.remove('mk-playing'); } };
+          addEventListener('message',onMsg); });
+        tag(vs,'C21 · wariant sekcji filmu '+JV); }
+    }
+
     // C2: zamknięcie strony z przyciskiem i P.S.
     { const s=document.createElement('section'); s.className='mk-c mk-close'; s.id='zapis';
       s.innerHTML='<div class="mk-in">'+HC('ZAPISZ SIĘ NA ','NAJBLIŻSZY WEEKEND','mk-hw-dark')+
