@@ -388,9 +388,11 @@
     // C13: „Też miałem ten problem” – historia Damiana z webinaru Dance Control 2025 (transkrypcja z Dysku)
     { const k=sec('1181023'); const h=k&&k.querySelector('[data-id="0bc3e94"] .elementor-heading-title'); const tx=k&&k.querySelector('[data-id="229adbe"] .elementor-widget-container');
       if (h) h.innerHTML='<span class="text">TEŻ STAŁEM </span><span class="marked-container"><span class="marked">POD ŚCIANĄ<span class="arrow"></span></span></span>';
-      if (tx) tx.innerHTML='<p>Długo w ogóle nie tańczyłem. Na imprezach stałem pod ścianą, a gdy ktoś wyciągał mnie na parkiet, mówiłem „zaraz przyjdę” i już nie przychodziłem.</p>'+
+      if (tx) tx.innerHTML='<p>Od dziecka byłem samoukiem. Oglądałem po kilkadziesiąt razy filmy o tańcu typu „Step Up” i powtarzałem w kółko, żeby się nauczyć. Tańczyłem popping, locking, hip-hop. Jak na amatora szło mi to całkiem nieźle.</p>'+
+        '<p>Ale na imprezach? W ogóle nie tańczyłem.</p>'+
+        '<p>Stałem pod ścianą, a gdy ktoś wyciągał mnie na parkiet, mówiłem „zaraz przyjdę” i już nie przychodziłem.</p>'+
         '<p>Nie było mnie stać na lekcje, więc zacząłem uczyć się sam, w domu i bez partnerki. Wkurzało mnie, że w większości stylów partnerka musi znać kroki, żeby w ogóle dało się zatańczyć.</p>'+
-        '<p>Poszedłem więc w drugą stronę. Wybierałem ruchy, które wyglądają efektownie, ale są na tyle proste, że zatańczę je z każdą dziewczyną. Ćwiczyłem w domu, a potem sprawdzałem je na imprezach. To był intensywny czas, imprez było sporo i każda była dla mnie poligonem.</p>'+
+        '<p>Poszedłem więc w drugą stronę. Wybierałem ruchy, które wyglądają efektownie, ale są na tyle proste, że zatańczę je z każdą dziewczyną. Ćwiczyłem w domu, a potem sprawdzałem je na imprezach. To był intensywny czas, po wyprowadzce od rodziców imprez było sporo i każda była dla mnie poligonem.</p>'+
         '<p>Po jakimś czasie ludzie zaczęli pytać, co to za taniec. Że świetnie to wygląda i że też tak by chcieli. Tak powstało Dance Control, a dziś mamy za sobą ponad 6500 przeszkolonych osób.</p>'+
         '<p>Mnie zajęło to lata. Tobie wystarczą 2 dni: poznasz cały system, a Twoja trenerka przeprowadzi Cię przez każdy ruch. Nie musisz zostać mistrzem. Wystarczy, że wyjdziesz na parkiet i będziesz wiedział, co robić.</p>'+
         '<p class="mk-sign"><em>— Damian Myśliwy, twórca systemu Dance Control</em></p>';
