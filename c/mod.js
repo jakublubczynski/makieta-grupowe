@@ -391,7 +391,8 @@
       if (tx) tx.innerHTML='<p>Od dziecka byłem samoukiem. Filmy o tańcu typu „Step Up” oglądałem po kilkadziesiąt razy i powtarzałem ruchy, aż wychodziły. Tańczyłem popping, locking i hip-hop. Jak na amatora całkiem nieźle.</p>'+
         '<p><strong>Ale na imprezach w ogóle nie tańczyłem.</strong></p>'+
         '<p>Bo co innego tańczyć solo, a co innego z dziewczyną na parkiecie. Stałem pod ścianą, a gdy ktoś wyciągał mnie do tańca, mówiłem „zaraz przyjdę” i oczywiście nie przychodziłem.</p>'+
-        '<p>Na lekcje tańca w parze nie było mnie stać, więc i tego zacząłem uczyć się sam, w domu i bez partnerki. Strasznie wkurzało mnie, że w większości tradycyjnych stylów partnerka musi znać kroki, inaczej nic z tego nie wychodzi.</p>'+
+        '<p>Na lekcje tańca w parze nie było mnie stać, więc i tego zacząłem uczyć się sam, w domu i bez partnerki.</p>'+
+        '<p>Strasznie wkurzało mnie, że w większości tradycyjnych stylów partnerka musi znać kroki, inaczej nic z tego nie wychodzi.</p>'+
         '<p>Poszedłem więc w drugą stronę. Wybierałem ruchy, które wyglądają efektownie, ale są na tyle proste, że zatańczę je z każdą dziewczyną. Ćwiczyłem w domu, a każda impreza była dla mnie poligonem: sprawdzałem, co działa, a co nie.</p>'+
         '<p>Z czasem ludzie zaczęli podchodzić i pytać, co to za taniec. Że świetnie wygląda i też by tak chcieli.</p>'+
         '<p><strong>Tak powstało Dance Control.</strong></p>'+
@@ -414,8 +415,8 @@
           hide(k.querySelector('[data-id="b8ae7ef"]')); k.classList.add('mk-story');
           tw.innerHTML='<div class="mk-tl">'+
             '<div class="mk-tl-row">'+fig('damian_kiedys.jpg','DAWNIEJ','mk-ba-b')+'<div class="mk-tl-t"><span class="mk-tl-l">1 · Pod ścianą</span><p>'+P[0]+'</p><p>'+P[1]+'</p><p>'+P[2]+'</p></div></div>'+
-            '<div class="mk-tl-row mk-tl-rev">'+fig('damian_mirage.jpg','PRZEŁOM','mk-ba-mirage')+'<div class="mk-tl-t"><span class="mk-tl-l">2 · Własny system</span><p>'+P[3]+'</p><p>'+P[4]+'</p></div></div>'+
-            '<div class="mk-tl-row">'+fig('damian_sala.jpg','DZIŚ','mk-ba-sala')+'<div class="mk-tl-t"><span class="mk-tl-l">3 · Dance Control</span><p>'+P[5]+'</p><p>'+P[6]+'</p><p>'+P[7]+'</p><p class="mk-tl-q">'+P[8]+'</p>'+sign+'</div></div></div>';
+            '<div class="mk-tl-row mk-tl-rev">'+fig('damian_mirage.jpg','PRZEŁOM','mk-ba-mirage')+'<div class="mk-tl-t"><span class="mk-tl-l">2 · Własny system</span><p>'+P[3]+'</p><p>'+P[4]+'</p><p>'+P[5]+'</p></div></div>'+
+            '<div class="mk-tl-row">'+fig('damian_sala.jpg','DZIŚ','mk-ba-sala')+'<div class="mk-tl-t"><span class="mk-tl-l">3 · Dance Control</span><p>'+P[6]+'</p><p>'+P[7]+'</p><p>'+P[8]+'</p><p class="mk-tl-q">'+P[9]+'</p>'+sign+'</div></div></div>';
           imw.remove(); }
         if (ST==='3' && imw && tw) { // suwak przed/po + cytat + liczby po lewej, tekst po prawej
           const iw=imw.querySelector('.elementor-widget-container');
