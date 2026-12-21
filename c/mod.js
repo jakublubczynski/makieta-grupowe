@@ -385,6 +385,16 @@
     // C12 (Jakub, 21.12): film „Jak wygląda szkolenie” niżej – najpierw problem i rozwiązanie, potem jak to wygląda
     { const v=sec('dfccfd4'), cs=sec('0ef232f'); if (v && cs) { cs.after(v); tagC(v,'C12 · film przeniesiony po porównaniu i systemie'); } }
 
+    // C13: „Też miałem ten problem” – historia Damiana z webinaru Dance Control 2025 (transkrypcja z Dysku)
+    { const k=sec('1181023'); const h=k&&k.querySelector('[data-id="0bc3e94"] .elementor-heading-title'); const tx=k&&k.querySelector('[data-id="229adbe"] .elementor-widget-container');
+      if (h) h.innerHTML='<span class="text">TEŻ MIAŁEM </span><span class="marked-container"><span class="marked">TEN PROBLEM<span class="arrow"></span></span></span>';
+      if (tx) tx.innerHTML='<p>Nazywam się <strong>Damian Myśliwy</strong> i założyłem <strong>Dance Control</strong>. Kiedyś myślałem, że jestem beznadziejny i że z tańcem trzeba się urodzić. Nie znałem żadnych kroków, obrotów ani figur. Zawsze byłem poza rytmem, ciągle powtarzałem to samo, tańczyłem sztywno i byłem spięty.</p>'+
+        '<p>Każda impreza była dla mnie frustrującym obowiązkiem. Na weselu, gdy partnerka ciągnęła mnie na parkiet, mówiłem: „Nie, dziękuję, zaraz przyjdę”. I to „zaraz” nigdy nie przychodziło.</p>'+
+        '<p>Jestem samoukiem. Chciałem wiedzieć, jak tańczyć solo i w parze, jak poprowadzić dziewczynę i być pewnym siebie gościem na parkiecie, więc <strong>stworzyłem system dla siebie</strong>. Ćwiczyłem sam, bez partnerki. Dlatego w systemie Dance Control to Ty prowadzisz, a partnerka nie musi znać żadnych kroków.</p>'+
+        '<p>Z czasem zaczęły do mnie podchodzić obce osoby i pytać, co to za taniec. Tak powstało Dance Control. Dziś tańczę od 18 lat, od ponad 12 lat uczę mężczyzn mojego systemu i przeszkoliliśmy już ponad 6500 osób.</p>'+
+        '<p>Co tydzień słyszę na szkoleniach: „jestem drewniakiem, mnie się nie da nauczyć”. Rozumiem to, bo <strong>sam byłem jednym z Was</strong>.</p>';
+      tag(k,'C13 · „Też miałem ten problem” – historia Damiana z webinaru 2025'); { const x=k.querySelector(':scope > .mk-tag'); if (x) x.style.top='60px'; } }
+
     // C2: zamknięcie strony z przyciskiem i P.S.
     { const s=document.createElement('section'); s.className='mk-c mk-close'; s.id='zapis';
       s.innerHTML='<div class="mk-in">'+HC('ZAPISZ SIĘ NA ','NAJBLIŻSZY WEEKEND','mk-hw-dark')+
