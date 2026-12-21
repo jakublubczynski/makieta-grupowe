@@ -337,7 +337,7 @@
         ['Michał Sitarek','Nie lubiłem tańczyć, ponieważ uważałem, że moje ruchy są niezgrabne i śmieszne.','Szkolenie pozwoliło mi tę barierę przełamać, a dodatkowo nauczyłem się wielu ciekawych, nowych ruchów.'],
         ['Tomek Hebda','Mówili, że nauczą mnie rytmu. Nie wierzyłem.','Nie dość, że obietnicę dowieźli, to jeszcze dodali (…) świetnie poukładane szkolenie, które pozwala Ci tańczyć już podczas kursu.']];
       if (rv && !rv.querySelector('.mk-pp')) { const t=rv.querySelector(':scope > .mk-tag');
-        const html='<div class="mk-pp"><div class="mk-in">'+HC('CO MÓWIĄ ','PO SZKOLENIU')+'<div class="mk-pp-g">'+pp.map(x=>'<div class="mk-pp-c"><div class="pr"><span class="lb">Przed</span><p>„'+x[1]+'”</p></div><div class="po"><span class="lb">Po</span><p>„'+x[2]+'”</p></div><p class="who">'+x[0]+'</p></div>').join('')+'</div></div></div>';
+        const html='<div class="mk-pp"><div class="mk-in">'+HC('CO MÓWIĄ ','PO SZKOLENIU')+'<div class="mk-pp-g">'+pp.map(x=>'<div class="mk-pp-c"><div class="pr"><span class="lb">Przed</span><p>„'+x[1]+'”</p></div><div class="po"><span class="lb">Po</span><p>„'+x[2]+'”</p></div><div class="who"><img class="mk-pp-av" src="'+U+'2025/08/'+({'Kamil Dąbrowski':'Kamil-Dabrowski','Michał Sitarek':'Michal-Sitarek','Tomek Hebda':'Tomek-Hebda'})[x[0]]+'.jpg" alt="'+x[0]+'"><span><b>'+x[0]+'</b><img class="mk-pp-st" src="'+U+'2023/12/dc-stars.svg" alt="Ocena 5 na 5"></span></div></div>').join('')+'</div></div></div>';
         if (t) t.insertAdjacentHTML('afterend',html); else rv.insertAdjacentHTML('afterbegin',html);
         tagC(rv,'C5 · opinie przed → po'); } }
 
