@@ -474,6 +474,12 @@
         tag(vs,'C21 · wariant sekcji filmu '+JV); }
     }
 
+    // C22 (21.12): logo na żółtej karcie porównania – para „wycięta” (kolor tła zamiast białego)
+    { const im=document.querySelector('[data-id="e3531b4"] img'); if (im) { im.removeAttribute('srcset'); im.src='https://jakublubczynski.github.io/makieta-grupowe/c/loga/dc-logo-na-zoltym.svg'; } }
+
+    // C23 (21.12): zdanie gwarancji w porównaniu (Jakub)
+    { const cs=sec('0ef232f'); if (cs) cs.querySelectorAll('h1,h2,h3,h4,h5,h6,p,span,div').forEach(e=>{ if (e.children.length===0 && /Otrzymujesz gwarancję satysfakcji lub zwrot pieniędzy/.test(e.textContent)) e.textContent='Zadowolenie albo zwrot pieniędzy. Ryzyko jest po naszej stronie.'; }); }
+
     // C2: zamknięcie strony z przyciskiem i P.S.
     { const s=document.createElement('section'); s.className='mk-c mk-close'; s.id='zapis';
       s.innerHTML='<div class="mk-in">'+HC('ZAPISZ SIĘ NA ','NAJBLIŻSZY WEEKEND','mk-hw-dark')+
