@@ -949,3 +949,6 @@ i.mk-ico svg{width:100%;height:100%;display:block}
 .mk-gr2 .mk-gr-top{margin:14px 0 4px}
 @media(max-width:1024px){.mk-gr2 .mk-gr-g{column-count:2}}
 @media(max-width:899px){.mk-gr2 .mk-gr-g{column-count:1}.mk-gr2 .mk-gr-c:nth-child(n+4){display:none}}
+
+/* C25: ikonka źródła opinii na kartach przed → po */
+.mk-pp-c .who .mk-pp-src{margin-left:auto;flex:0 0 20px;align-self:flex-start}
