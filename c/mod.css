@@ -941,3 +941,11 @@ i.mk-ico svg{width:100%;height:100%;display:block}
 .mk-gr-more{text-align:center;margin-top:24px}
 .mk-gr-btn{display:inline-block;border:2px solid #000F2B;color:#000F2B!important;border-radius:8px;padding:12px 22px;font:600 15px Poppins,sans-serif;text-decoration:none}
 @media(max-width:899px){.mk-gr-g{grid-template-columns:minmax(0,1fr)}.mk-gr{padding:16px 16px 44px}.mk-gr-c:nth-child(n+4){display:none}}
+/* C24 v2: siatka opinii ze zdjęciami (układ „murowany”) */
+.mk-gr2 .mk-gr-g{display:block;column-count:3;column-gap:16px}
+.mk-gr2 .mk-gr-c{break-inside:avoid;margin:0 0 16px;display:inline-block;width:100%}
+.mk-gr-ph{width:52px!important;height:52px!important;border-radius:50%!important;object-fit:cover;flex:0 0 52px;border:2px solid #F5C70F}
+.mk-gr2 .mk-gr-h small{font:400 12px Poppins,sans-serif;color:#5d6677}
+.mk-gr2 .mk-gr-top{margin:14px 0 4px}
+@media(max-width:1024px){.mk-gr2 .mk-gr-g{column-count:2}}
+@media(max-width:899px){.mk-gr2 .mk-gr-g{column-count:1}.mk-gr2 .mk-gr-c:nth-child(n+4){display:none}}
