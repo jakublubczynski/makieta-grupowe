@@ -353,7 +353,7 @@
 
     // C7: problem klienta jego słowami, zaraz po filmie (cytaty z rozmów: persona Karola, sekcja 8)
     { const s=document.createElement('section'); s.className='mk-c mk-prob'; s.id='problem';
-      const q=['wszyscy tańczą, a ja wyglądam jak drewno, nie?','chciałbym się też bawić, a nie tylko patrzeć na innych.','żeby nie było głupio mi przed gośćmi na własnym weselu','Mam problem z dobrym poprowadzeniem kobiety, tak żeby wiedziała, co ma robić.','Kobieta lubi tańczyć, ja pójdę z nią i co będę siedział (…), ona będzie tańczyła z kim innym','raczej na trzeźwo to nawet nie zejdę na parkiet.'];
+      const q=['wszyscy tańczą, a ja wyglądam jak drewno','chciałbym się też bawić, a nie tylko patrzeć na innych.','żeby nie było głupio mi przed gośćmi na własnym weselu','mam problem z dobrym poprowadzeniem kobiety, tak żeby wiedziała, co ma robić','moja kobieta lubi tańczyć, a ja pójdę z nią i co będę siedział (…), ona będzie tańczyła z kim innym','na trzeźwo to nawet nie zejdę na parkiet.']; // 21.12: brzmienie cytatów od Jakuba
       s.innerHTML='<div class="mk-in">'+HC('ZNASZ TO ','Z PARKIETU?','mk-hw-dark')+'<p class="mk-prob-l">Tak mówią nam mężczyźni w rozmowach przed szkoleniem:</p><div class="mk-prob-g">'+q.map(x=>'<blockquote>„'+x+'”</blockquote>').join('')+'</div>'+
         '<p class="mk-prob-b">To nie znaczy, że nie masz talentu. Brakuje Ci prostego systemu: jak złapać rytm, co zrobić z nogami i rękami i jak poprowadzić partnerkę. <b>Tego uczymy w 2 dni.</b></p></div>';
       root.insertBefore(s, sec('4bf64ee')); tag(s,'C7 · nowa sekcja: problem słowami klientów'); }
