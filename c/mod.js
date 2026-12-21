@@ -360,7 +360,8 @@
 
     // C8: na czym polega system (oferta Karola, sekcja 4) – w połączonej sekcji porównania
     { const cs=sec('0ef232f'); if (cs && !cs.querySelector('.mk-sys')) {
-        const pts=[['Na imprezę, nie na turniej','Uczysz się tańczyć tam, gdzie naprawdę tańczysz: na weselu, imprezie i w klubie. Do każdej muzyki, bez sztywnych zasad turniejowych.'],
+        const pts=[['Wygląda efektownie','Ruchy są proste do zrobienia, ale wyglądają efektownie. Partnerka świetnie się bawi, a sala patrzy na Was.'],
+          ['Na imprezę, nie na turniej','Uczysz się tańczyć tam, gdzie naprawdę tańczysz: na weselu, imprezie i w klubie. Do każdej muzyki, bez sztywnych zasad turniejowych.'],
           ['Ty prowadzisz, ona nie musi znać kroków','W tańcu prowadzi mężczyzna, dlatego uczymy mężczyzn. Partnerka nie musi umieć tańczyć. Wystarczy, że da się poprowadzić.'],
           ['MMA tańca','Najlepsze ruchy z różnych stylów połączone w jeden prosty system. Bierzesz to, co działa na parkiecie, a resztę pomijasz.'],
           ['Szwedzki stół ruchów','Dostajesz figury w parze: obroty, przejścia i wychylenia. Wybierasz to, co lubisz, i łączysz w swoje sekwencje, za każdym razem inaczej.']];
