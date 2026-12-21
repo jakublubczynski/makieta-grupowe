@@ -1,0 +1,365 @@
+(function () {
+  function run() {
+    const root = document.querySelector('[data-elementor-id="719"]');
+    if (!root) return;
+    const sec = id => root.querySelector(':scope > [data-id="' + id + '"]');
+    const hide = el => { if (el) el.style.display = 'none'; };
+    const byText = (sel, re, scope) => [...(scope || document).querySelectorAll(sel)].find(x => re.test(x.innerText));
+    const tag = (el, txt) => { if (!el) return; const t = document.createElement('div'); t.className = 'mk-tag'; t.textContent = txt; el.style.position = 'relative'; el.prepend(t); };
+
+    // --- nagłówek strony: zamiast menu całej witryny (zmiana 12)
+    document.querySelectorAll('[data-elementor-type="header"]').forEach(h => h.style.display = 'none');
+    const logoSrc = (document.querySelector('[data-elementor-type="header"] img') || {}).src || '';
+    const hdr = document.createElement('div'); hdr.className = 'mk-head';
+    hdr.innerHTML = '<a href="#top"><img src="' + logoSrc + '" alt="Dance Control"></a>' +
+      '<nav><a href="#program">Program</a><a href="#opinie">Opinie</a><a href="#co-dostajesz">Co dostajesz</a><a href="#cena">Cena i terminy</a><a href="#faq">FAQ</a></nav>' +
+      '<a class="mk-btn mk-head-btn" href="#cena">Zapisz się na szkolenie</a>';
+    document.body.prepend(hdr);
+
+    // --- 1. pierwszy ekran (zmiana 1, 4)
+    const hero = sec('192cbb39'); hero.id = 'top';
+    const bgUrl = getComputedStyle(hero).backgroundImage;
+    const mkbg = document.createElement('div'); mkbg.className = 'mk-bg'; mkbg.style.backgroundImage = bgUrl;
+    const mkov = document.createElement('div'); mkov.className = 'mk-ov';
+    hero.prepend(mkov); hero.prepend(mkbg); hero.style.setProperty('background-image','none','important');
+    const badgeW = [...hero.querySelectorAll('.elementor-widget-heading')].find(w => /TYLKO DLA MĘŻCZYZN/.test(w.innerText) && w.offsetParent);
+    if (badgeW) { const b2 = badgeW.cloneNode(true); b2.querySelector('.elementor-heading-title').textContent = 'ZAPEWNIAMY INDYWIDUALNĄ TRENERKĘ'; b2.classList.add('mk-badge2'); badgeW.after(b2); badgeW.classList.add('mk-badge1'); }
+    const h1 = byText('.elementor-heading-title', /KURS TAŃCA/, hero);
+    if (h1) h1.innerHTML = '<span class="text">SZKOLENIE GRUPOWE</span> <span class="marked-container"><span class="marked">DANCE CONTROL<span class="arrow"></span></span></span>';
+    const lead = byText('.elementor-widget-text-editor', /Kurs tańca grupowy/, hero);
+    if (lead) lead.innerHTML = '<div class="elementor-widget-container"><p class="mk-sub">Naucz się tańczyć z kobietą w zaledwie 2 dni — na weselu, imprezie i w klubie.</p>' +
+      '<div class="mk-proof"><a class="mk-gbadge" href="https://www.google.com/maps/place/?q=place_id:ChIJuR5Vp-jNHkcRwdPRkrlOAbg" target="_blank"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.2C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.9l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg><span class="mk-gnum">4,8</span><span class="mk-gstars">★★★★<span class="mk-s5"><span class="g">★</span><span class="f">★</span></span></span><span class="mk-gtxt">124 opinie w Google</span></a><span class="mk-6500">ponad 6500 przeszkolonych osób</span></div>' +
+      '<div class="mk-offer"><div class="mk-offer-info"><div>Najbliższy termin: <b>9–10 stycznia 2027</b></div><div>2&nbsp;500&nbsp;zł lub 10&nbsp;×&nbsp;250&nbsp;zł (raty 0%)</div><div><span style="color:#F5C70F;font-weight:600">Zostały 3 miejsca</span> <span class="mk-ph">stan z WooCommerce</span></div></div></div></div>';
+    const btns = [...hero.querySelectorAll('.elementor-widget-button')];
+    btns.forEach((b, i) => {
+      const a = b.querySelector('a'); const t = b.querySelector('.elementor-button-text');
+      if (/Dowiedz/i.test(b.textContent)) { if (t) t.textContent = 'Wybierz termin i zapisz się'; if (a) a.setAttribute('href', '#cena'); }
+      else if (/Wyświetl terminy/i.test(b.textContent)) b.style.display = 'none';
+    });
+    const g = document.createElement('div'); g.className = 'mk-micro';
+    g.textContent = 'Gwarancja: jeśli po szkoleniu nie będziesz zadowolony, zwrócimy Ci pieniądze (zgłoszenie do 14 dni po szkoleniu).';
+    const lastBtn = btns.filter(b => b.style.display !== 'none' && b.offsetParent).pop();
+    if (lastBtn) lastBtn.after(g);
+    const proof = hero.querySelector('.mk-proof'); if (proof) { hero.appendChild(proof); }
+    const wv = (new URLSearchParams(location.search)).get('w') || 'a';
+    hero.classList.add('mk-w-' + wv);
+    if (wv === 'b') {
+      const o = hero.querySelector('.mk-offer-info');
+      if (o) o.innerHTML = '<div class="mk-li"><span class="ic">📅</span>Najbliższy termin: <b>9–10 stycznia 2027</b></div><div class="mk-li"><span class="ic">💳</span>2&nbsp;500&nbsp;zł lub 10&nbsp;×&nbsp;250&nbsp;zł (raty 0%)</div><div class="mk-li"><span class="ic">🔥</span><span style="color:#F5C70F;font-weight:600">Zostały 3 miejsca</span></div>';
+      g.innerHTML = '<span class="ic">🛡️</span> Gwarancja zwrotu pieniędzy — zgłoszenie do 14 dni po szkoleniu';
+    }
+    if (wv === 'd') {
+      const o = hero.querySelector('.mk-offer'); const info = o.querySelector('.mk-offer-info');
+      info.innerHTML = '<div>Najbliższy termin: <b>9–10 stycznia 2027</b></div><div><span style="color:#F5C70F;font-weight:600">Zostały 3 miejsca</span> <span class="mk-ph">stan z WooCommerce</span></div>';
+      const price = document.createElement('div'); price.className = 'mk-price-line';
+      price.innerHTML = '<div class="mk-incl"><span class="lbl">W cenie:</span><span class="chip">2 dni / 10 h na żywo</span><span class="chip">własna trenerka</span><span class="chip">kurs online na 90 dni</span><span class="chip">gwarancja zwrotu</span></div><div class="mk-pr"><b>10 rat po 250&nbsp;zł</b> (0%) lub 2&nbsp;500&nbsp;zł jednorazowo</div>';
+      const row = document.createElement('div'); row.className = 'mk-row';
+      o.before(price); o.before(row); row.appendChild(o); row.appendChild(lastBtn);
+      g.innerHTML = '🛡️ Gwarancja zwrotu pieniędzy · zgłoszenie do 14 dni po szkoleniu';
+      row.after(g);
+    }
+    if (wv === 'e') {
+      const o = hero.querySelector('.mk-offer'); const info = o.querySelector('.mk-offer-info');
+      // 21.12: mniej elementów, więcej powietrza; „W cenie” jako spokojna linia tekstu
+      info.innerHTML = '<div class="mk-incl"><span class="lbl">W cenie:</span><span class="chip">2 dni po 5 h szkolenia na żywo</span><span class="chip">Twoja indywidualna trenerka</span><span class="chip">dostęp do kursu online na 90 dni</span></div>' + // 21.12: Jakub woli kafelki
+        '<div class="mk-li"><span class="ic">💳</span><b style="color:#F5C70F">10 rat po 250&nbsp;zł</b> (0%) lub 2&nbsp;500&nbsp;zł</div>' +
+        '<div class="mk-li"><span class="ic">📅</span>Najbliższy termin: <b>9–10 stycznia 2027</b><span class="mk-sep"> · </span><span class="mk-hot">zostały 3 miejsca</span></div>';
+      g.innerHTML = '🛡️ Jeśli w ciągu 14 dni od szkolenia zgłosisz nam, że nie jesteś zadowolony z efektów, zwrócimy Ci pieniądze.';
+    }
+    if (wv === 'c') { g.innerHTML = '🛡️ Gwarancja zwrotu pieniędzy · zgłoszenie do 14 dni po szkoleniu'; }
+    tag(hero, 'zmiana 1');
+
+    // --- ukryte sekcje (zmiana 10: skrócenie; zmiana 8: jeden blok o Damianie)
+    ['92e87e7', '1c27b01', '504f190', 'ab3341c', '2e1f03c4', '0f6abe5', '97ffb38', 'f2e0eaa', 'b57e16f'].forEach(id => hide(sec(id)));
+
+    // --- nowa kolejność
+    const order = ['192cbb39', '7111919', 'dfccfd4', '4bf64ee', 'b04b97c', '0ef232f', '1181023', '72df6610', '4b1b3cd9', '61cc61ff', '2dbed4bd', '2bed9a45', '191ffd8', '26e0f960', '333468d', '2e97dbb', '3be6b76', '4700882'];
+    order.forEach(id => { const el = sec(id); if (el) root.appendChild(el); });
+    tag(sec('7111919'), 'zmiana 5 · z 18. ekranu na 2.');
+    // --- wariant do porównania: kompaktowy pasek twórców nad karuzelą
+    const U='https://dancecontrol.pl/wp-content/uploads/';
+    const ppl=[['Łukasz Smolarski',U+'2023/12/logo5.svg','506 tys.','subskrybentów','https://jakublubczynski.github.io/makieta-grupowe/c/kadry/smolarski_rolka.jpg','drive:125Di7SnMJBPTH_A61Ezkg9e1mLrwNkLh'],
+      ['Adrian Gorzycki','https://jakublubczynski.github.io/makieta-grupowe/c/loga/pp.png','392 tys.','subskrybentów',U+'2024/11/Adrian-Gorzycki-2.avif','yts:yOK2Y1Kltfs'],
+      ['Maciej Filipkowski','https://jakublubczynski.github.io/makieta-grupowe/c/loga/zsz.svg','164 tys.','subskrybentów',U+'2026/09/influ-filipkowski.webp','yts:to9rf6M4yPU'],
+      ['Paweł „Viking” Pawlak','https://jakublubczynski.github.io/makieta-grupowe/c/loga/iws.webp','136 tys.','subskrybentów',U+'2024/11/Pawel-Pawlak-1.webp','drive:1_Wdh4g8myxhFM80AUw_7xWfWRICNd_TU']];
+    const FR={"gTFunvoSUYg": [822, 856], "YZCtHcHxREs": [0, 30], "HGxbvPNGMrA": [352, 395], "V4f3eM4om2s": [768, 810]};
+    const strip=document.createElement('section'); strip.className='mk-strip mk-strip2';
+    strip.innerHTML='<div class="mk-s2"><div class="mk-s2-l">Systemem Dance Control tańczą m.in.:</div><div class="mk-s2-row">'+
+      ppl.map(p=>'<button class="mk-s2-i" data-yt="'+p[5]+'" data-start="'+(FR[p[5]]||[0,0])[0]+'" data-end="'+(FR[p[5]]||[0,0])[1]+'" title="'+p[0]+' — obejrzyj opinię"><span class="mk-s2-th" style="background-image:url('+p[4]+')"><span class="mk-s2-pl">▶</span></span><img class="mk-s2-logo" src="'+p[1]+'" alt="'+p[0]+'"><span class="mk-s2-r"><img class="mk-s2-yt" src="'+U+'2026/09/youtube.png" alt="YouTube"><b>'+p[2]+'</b> subskrybentów</span></button>').join('')+
+      '<button class="mk-s2-i mk-s2-tv" data-yt="j2vsF4HXb0s" title="Dzień Dobry TVN — obejrzyj materiał"><span class="mk-s2-th" style="background-image:url(https://i.ytimg.com/vi/j2vsF4HXb0s/hqdefault.jpg)"><span class="mk-s2-pl">▶</span></span><img class="mk-s2-tvlogo" src="https://dziendobry.tvn.pl/_i/manifests/lifestyle/icons/apple-touch-icon.png" alt="Dzień Dobry TVN"><span class="mk-s2-r"><b>Dzień Dobry TVN</b></span></button>'+
+      '</div></div>';
+
+    // --- warianty układu paska: ?p=2 karty, ?p=3 wyróżniona opinia + logo, ?p=4 łączna liczba + logo
+    const pv = new URLSearchParams(location.search).get('p') || '2';
+    const K='https://jakublubczynski.github.io/makieta-grupowe/c/kadry/', YT=U+'2026/09/youtube.png';
+    const P2=[['Łukasz Smolarski','Biznes Misja','506 tys.',ppl[0][1],K+'smolarski_rolka.jpg','drive:125Di7SnMJBPTH_A61Ezkg9e1mLrwNkLh'],
+      ['Adrian Gorzycki','Przygody Przedsiębiorców','392 tys.',ppl[1][1],K+'gorzycki_short.jpg','yts:yOK2Y1Kltfs'],
+      ['Paweł „Viking” Pawlak','Inner War Saga','136 tys.',ppl[3][1],K+'viking_rolka.jpg','drive:1_Wdh4g8myxhFM80AUw_7xWfWRICNd_TU'],
+      ['Maciej Filipkowski','Zaprojektuj Swoje Życie','164 tys.',ppl[2][1],K+'filipkowski_short.jpg','yts:to9rf6M4yPU']];
+    const TVN='<img class="mk-tvlogo" src="https://dziendobry.tvn.pl/_i/manifests/lifestyle/icons/apple-touch-icon.png" alt="Dzień Dobry TVN">';
+    if (pv==='2') {
+      strip.className='mk-strip mk-v2';
+      strip.innerHTML='<div class="mk-in"><p class="mk-eyebrow">Znasz ich? Byli u nas na sali</p><div class="elementor-element elementor-element-ff225c0 text-with-arrow elementor-widget elementor-widget-heading mk-h-wrap"><div class="elementor-widget-container"><h2 class="elementor-heading-title elementor-size-default"><span class="marked-container"><span class="marked">ONI JUŻ TAŃCZĄ<span class="arrow"></span></span></span><span class="text"> SYSTEMEM DANCE CONTROL</span></h2></div></div><p class="mk-sub2">Kliknij i zobacz, co mówią po szkoleniu.</p><div class="mk-cards">'+
+        P2.map(p=>'<button class="mk-card" data-yt="'+p[5]+'" data-start="'+(FR[p[5]]||[0,0])[0]+'" data-end="'+(FR[p[5]]||[0,0])[1]+'"><span class="mk-card-th" style="background-image:url('+p[4]+')"><span class="mk-pill"><i class="mk-ico"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M0 32C0 14.336 14.336 0 32 0C49.664 0 64 14.336 64 32C64 49.664 49.664 64 32 64C14.336 64 0 49.664 0 32ZM28.16 19.52C27.104 18.72 25.6 19.488 25.6 20.8V43.2C25.6 44.512 27.104 45.28 28.16 44.48L43.104 33.28C43.968 32.64 43.968 31.36 43.104 30.72L28.16 19.52Z" fill="white"/></svg></i></span></span><span class="mk-card-b"><b>'+p[0]+'</b><span class="mk-card-src"><img class="mk-card-logo" src="'+p[3]+'" alt="'+p[1]+'"><span class="mk-dot">·</span><span class="mk-subs"><img class="mk-yt" src="'+YT+'" alt="">'+p[2]+' subskrybentów</span></span></span></button>').join('')+
+        '</div><div class="mk-also">Tańczyliśmy również w '+TVN+' <b>Dzień Dobry TVN</b> <button class="mk-also-l" data-yt="j2vsF4HXb0s">Zobacz materiał ▶</button></div></div>';
+    }
+    if (pv==='3') {
+      strip.className='mk-strip mk-v3';
+      const f=P2[0];
+      strip.innerHTML='<div class="mk-in mk-v3-grid"><button class="mk-feat" data-yt="'+f[5]+'" data-start="'+(FR[f[5]]||[0,0])[0]+'" data-end="'+(FR[f[5]]||[0,0])[1]+'"><span class="mk-feat-th" style="background-image:url('+f[4]+')"><span class="mk-pl mk-pl-l">▶</span></span></button>'+
+        '<div class="mk-v3-r"><p class="mk-eyebrow">Znasz ich? Byli u nas na sali</p><div class="elementor-element elementor-element-ff225c0 text-with-arrow elementor-widget elementor-widget-heading mk-h-wrap"><div class="elementor-widget-container"><h2 class="elementor-heading-title elementor-size-default"><span class="marked-container"><span class="marked">ONI JUŻ TAŃCZĄ<span class="arrow"></span></span></span><span class="text"> SYSTEMEM DANCE CONTROL</span></h2></div></div><p class="mk-v3-q">„Od tanecznego sztywniaka do wymiatacza” — Łukasz Smolarski</p><p class="mk-v3-who"><b>'+f[0]+'</b> · <img class="mk-yt" src="'+YT+'" alt="">'+f[2]+' subskrybentów <img class="mk-card-logo" src="'+f[3]+'" alt=""></p>'+
+        '<p class="mk-v3-also">Tańczyli z nami też:</p><div class="mk-v3-list">'+P2.slice(1).map(p=>'<button class="mk-mini" data-yt="'+p[5]+'" data-start="'+(FR[p[5]]||[0,0])[0]+'" data-end="'+(FR[p[5]]||[0,0])[1]+'"><span class="mk-mini-th" style="background-image:url('+p[4]+')"><span class="mk-pl mk-pl-s">▶</span></span><span class="mk-mini-b"><img class="mk-card-logo" src="'+p[3]+'" alt="'+p[1]+'"><span><span class="mk-subs"><img class="mk-yt" src="'+YT+'" alt="">'+p[2]+' subskrybentów</span></span></span></button>').join('')+
+        '<button class="mk-mini" data-yt="j2vsF4HXb0s"><span class="mk-mini-th" style="background-image:url(https://i.ytimg.com/vi/j2vsF4HXb0s/hqdefault.jpg)"><span class="mk-pl mk-pl-s">▶</span></span><span class="mk-mini-b">'+TVN+'<span>Dzień Dobry TVN</span></span></button></div></div></div>';
+    }
+    if (pv==='4') {
+      strip.className='mk-strip mk-v4';
+      strip.innerHTML='<div class="mk-in"><div class="mk-v4-top"><div class="mk-v4-num"><div><p class="mk-eyebrow">Znasz ich? Byli u nas na sali</p><div class="elementor-element elementor-element-ff225c0 text-with-arrow elementor-widget elementor-widget-heading mk-h-wrap"><div class="elementor-widget-container"><h2 class="elementor-heading-title elementor-size-default"><span class="marked-container"><span class="marked">ONI JUŻ TAŃCZĄ<span class="arrow"></span></span></span><span class="text"> SYSTEMEM DANCE CONTROL</span></h2></div></div><p class="mk-sub2">Kliknij i zobacz, co mówią po szkoleniu.</p></div></div>'+
+        '<div class="mk-v4-faces">'+P2.map(p=>'<button class="mk-face" data-yt="'+p[5]+'" data-start="'+(FR[p[5]]||[0,0])[0]+'" data-end="'+(FR[p[5]]||[0,0])[1]+'" title="'+p[0]+'" style="background-image:url('+p[4]+')"><span class="mk-pl mk-pl-s">▶</span></button>').join('')+'</div></div>'+
+        '<div class="mk-v4-logos">'+P2.map(p=>'<span class="mk-v4-l"><img src="'+p[3]+'" alt="'+p[1]+'"><em><img class="mk-yt" src="'+YT+'" alt="">'+p[2]+'</em></span>').join('')+'<span class="mk-v4-l">'+TVN+'<em>Dzień Dobry TVN</em></span></div></div>';
+    }
+    root.insertBefore(strip, sec('7111919'));
+    tag(strip, 'zmiana 5 · znani uczestnicy (karty)'); hide(sec('7111919'));
+    const lb=document.createElement('div'); lb.className='mk-lb'; lb.innerHTML='<div class="mk-lb-wrap"><div class="mk-lb-box"><button class="mk-lb-x">×</button><div class="mk-lb-v"></div></div><div class="mk-lb-cta"><a class="mk-lb-btn" href="#cena">Wybierz termin i zapisz się</a><span>Najbliższy termin: 9–10 stycznia 2027 · 10 rat po 250 zł</span></div></div>'; document.body.appendChild(lb);
+    document.addEventListener('click',e=>{const b=e.target.closest('[data-yt]'); if(!b) return; e.preventDefault(); const isD=b.dataset.yt.startsWith('drive:'), isS=b.dataset.yt.startsWith('yts:'); const vid=isS?b.dataset.yt.slice(4):b.dataset.yt; lb.classList.toggle('pion',isD||isS); lb.querySelector('.mk-lb-v').innerHTML= isD ? '<iframe src="https://drive.google.com/file/d/'+b.dataset.yt.slice(6)+'/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>' : '<iframe src="https://www.youtube.com/embed/'+vid+'?autoplay=1&rel=0&modestbranding=1'+(b.dataset.start&&b.dataset.start!=='0'?'&start='+b.dataset.start:'')+(b.dataset.end&&b.dataset.end!=='0'?'&end='+b.dataset.end:'')+'" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>'; lb.classList.add('on');});
+    lb.addEventListener('click',e=>{if(e.target.classList.contains('mk-lb-btn')){e.preventDefault(); lb.classList.remove('on'); lb.querySelector('.mk-lb-v').innerHTML=''; const c=document.getElementById('cena'); if(c) c.scrollIntoView({behavior:'smooth',block:'start'}); return;} if(e.target===lb||e.target.classList.contains('mk-lb-x')){lb.classList.remove('on'); lb.querySelector('.mk-lb-v').innerHTML='';}});
+    tag(sec('dfccfd4'), 'zmiana 9 · z 14. ekranu na 3.');
+    const vw = sec('dfccfd4').querySelector('[data-id="8113651"]');
+    if (vw) { vw.innerHTML='<button class="mk-svid" data-yt="XLOfMUPUQSQ" data-end="360"><span class="mk-svid-th" style="background-image:url(https://i.ytimg.com/vi/XLOfMUPUQSQ/maxresdefault.jpg)"><span class="mk-svid-pill"><i class="mk-ico"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M0 32C0 14.336 14.336 0 32 0C49.664 0 64 14.336 64 32C64 49.664 49.664 64 32 64C14.336 64 0 49.664 0 32ZM28.16 19.52C27.104 18.72 25.6 19.488 25.6 20.8V43.2C25.6 44.512 27.104 45.28 28.16 44.48L43.104 33.28C43.968 32.64 43.968 31.36 43.104 30.72L28.16 19.52Z" fill="white"/></svg></i>6 min</span></span></button>'; }
+    { const tx=[...sec('dfccfd4').querySelectorAll('.elementor-widget-text-editor')].find(w=>/Zobacz, jak uczymy/.test(w.innerText));
+      if (tx) tx.querySelector('.elementor-widget-container').innerHTML='<p class="mk-jws"><b>Zobacz cały weekend od środka:</b> pierwsze kroki solo, taniec w parze z trenerkami, podnoszenie partnerki i to, co mówią kursanci po 2 dniach.</p>'; }
+    { const jv=new URLSearchParams(location.search).get('j') || 'g'; const js=sec('dfccfd4');
+      if (jv==='b'||jv==='c'||jv==='d') {
+        js.classList.add('mk-jw', jv==='b'?'mk-jw-b':'mk-jw-c'); if (jv==='d') js.classList.add('mk-jw-d');
+        const tx=js.querySelector('.mk-jws'); if (tx) tx.innerHTML = jv==='b' ? 'Cały weekend od środka: zajęcia, postępy i opinie kursantów po 2 dniach.' : '<b>W 6 minut zobaczysz:</b>';
+        if ((jv==='c'||jv==='d') && tx) tx.insertAdjacentHTML('afterend','<ul class="mk-jw-list"><li>jak wygląda pierwszy dzień — od zera do tańca w parze</li><li>jak trenerki prowadzą każdego kursanta</li><li>co mówią kursanci po 2 dniach</li></ul>');
+        if (jv==='d') { const ul=js.querySelector('.mk-jw-list'); if (ul) ul.insertAdjacentHTML('afterend','<div class="mk-jw-proof"><span><b>★ 4,8</b> w Google</span><span><b>6500+</b> przeszkolonych</span><span><b>2 dni</b> · 10 h na sali</span></div>');
+          const h=js.querySelector('.elementor-heading-title'); if (h && !h.querySelector('.mk-hl2')) h.innerHTML='Jak wygląda <span class="mk-hl2">szkolenie</span>'; }
+        const vb=js.querySelector('.mk-svid'); if (vb) vb.insertAdjacentHTML('afterend','<div class="mk-jw-cta"><a href="#cena" class="mk-jw-btn">Wybierz termin i zapisz się</a></div>');
+        js.querySelectorAll('.mk-jw-btn').forEach(a=>a.addEventListener('click',e=>{e.preventDefault(); document.getElementById('cena').scrollIntoView({behavior:'smooth'});}));
+      } }
+    { const jv=new URLSearchParams(location.search).get('j') || 'g'; const js=sec('dfccfd4');
+      if (jv==='e'||jv==='f'||jv==='g') {
+        js.classList.add('mk-jw','mk-jw-e'); if (jv==='f'||jv==='g') js.classList.add('mk-jw-f'); if (jv==='g') js.classList.add('mk-jw-g');
+        js.querySelectorAll('.elementor-widget-heading,.elementor-widget-text-editor').forEach(w=>{ if(!w.querySelector('.mk-svid')) w.style.display='none'; });
+        const th=js.querySelector('.mk-svid-th');
+        if (th) th.insertAdjacentHTML('beforeend','<span class="mk-jwe-ov"></span><span class="mk-jwe-t"><span class="mk-jwe-h"><div class="elementor-element elementor-element-ff225c0 text-with-arrow elementor-widget elementor-widget-heading mk-h-wrap mk-jwe-hw"><div class="elementor-widget-container"><h2 class="elementor-heading-title elementor-size-default"><span class="text">JAK WYGLĄDA </span><span class="marked-container"><span class="marked">SZKOLENIE<span class="arrow"></span></span></span></h2></div></div></span><span class="mk-jwe-s">Zobacz cały weekend od środka: zajęcia, postępy i opinie kursantów po 2 dniach</span></span>');
+        const vb=js.querySelector('.mk-svid'); if (vb) vb.insertAdjacentHTML('afterend','<div class="mk-jw-cta"><a href="#cena" class="mk-jw-btn">Wybierz termin i zapisz się</a></div>');
+        js.querySelectorAll('.mk-jw-btn').forEach(a=>a.addEventListener('click',e=>{e.preventDefault(); document.getElementById('cena').scrollIntoView({behavior:'smooth'});}));
+        if (jv==='g') { const c=js.querySelector('.mk-jw-cta'); if (c && !c.querySelector('.mk-jwc-stats')) { const a=c.querySelector('.mk-jw-btn');
+          c.insertAdjacentHTML('afterbegin','<div class="mk-jwc-stats"><span><b>★ 4,8</b> w Google · 124 opinie</span><span><b>6500+</b> przeszkolonych osób</span><span><b>2 dni · 10 h</b> na sali z trenerką</span></div>');
+          c.insertAdjacentHTML('beforeend','<p class="mk-jwc-info">📅 Najbliższy termin: <b>9–10 stycznia 2027</b> · <span class="mk-jwc-hot">zostały 3 miejsca</span></p><p class="mk-jwc-g">🛡️ Jeśli w ciągu 14 dni od szkolenia zgłosisz nam, że nie jesteś zadowolony z efektów, zwrócimy Ci pieniądze.</p>'); } }
+        if (jv==='f'||jv==='g') { const b=js.querySelector('.mk-svid'); if (b) { b.removeAttribute('data-yt'); b.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); const th=b.querySelector('.mk-svid-th'); if (th.querySelector('iframe')) return; const orig=th.innerHTML; th.innerHTML='<iframe src="https://www.youtube.com/embed/XLOfMUPUQSQ?autoplay=1&rel=0&modestbranding=1&playsinline=1&end=360&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'" allow="autoplay; encrypted-media; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>'; th.classList.add('mk-playing');
+          // 21.12: po zakończeniu filmu wracamy do naszej grafiki zamiast ekranu końcowego YouTube
+          const fr=th.querySelector('iframe'); const hello=()=>{ try{ fr.contentWindow.postMessage(JSON.stringify({event:'listening',id:'mk-svid',channel:'widget'}),'*'); }catch(_){} };
+          fr.addEventListener('load',()=>{ hello(); let n=0; const t=setInterval(()=>{ hello(); if(++n>10) clearInterval(t); },500); });
+          const onMsg=ev=>{ if(!/youtube\.com$/.test(new URL(ev.origin).hostname) || ev.source!==fr.contentWindow) return; let d; try{ d=JSON.parse(ev.data); }catch(_){ return; }
+            const st = d.event==='onStateChange' ? d.info : (d.event==='infoDelivery' && d.info && d.info.playerState!==undefined ? d.info.playerState : null);
+            if (st===0) { window.removeEventListener('message',onMsg); th.innerHTML=orig; th.classList.remove('mk-playing'); } };
+          window.addEventListener('message',onMsg); }, true); } }
+      } }
+    tag(sec('dfccfd4'), 'zmiana 9 · Jak wygląda szkolenie (gotowe)');
+    { const ps=sec('72df6610'); if (ps && !ps.querySelector('.mk-prog')) {
+        ['4b1b3cd9','61cc61ff','2dbed4bd','2bed9a45','191ffd8'].forEach(id=>hide(sec(id)));
+        const tx=ps.querySelector('[data-id="744f04eb"] .elementor-widget-container');
+        if (tx) tx.innerHTML='<p>Zaczynamy od zera. Nie musisz nic umieć, nawet jeśli dziś Twój taniec to klaskanie w dłonie.</p>';
+        const K='https://jakublubczynski.github.io/makieta-grupowe/c/kadry/p6_';
+        const days=[['Sobota','10:00–15:00',[['1.jpg','Wyczucie rytmu','20 min','Słyszysz, kiedy ruszyć, w każdej piosence, nawet jeśli dziś w ogóle nie czujesz muzyki.'],
+                                                ['2.jpg','Taniec solo','40 min','Masz prosty zestaw ruchów, z którym bawisz się na parkiecie, zamiast stać sztywno pod ścianą.'],
+                                                ['3.jpg','Taniec w parze','4 h','Prowadzisz partnerkę pewnie, nawet jeśli ona nie zna kroków. Ruchy łączysz w swobodny taniec, bez liczenia kroków w głowie.']]],
+                    ['Niedziela','9:30–15:00',[['4.jpg','Podsumowanie soboty','30 min','Razem podsumowujemy sobotę: co wchodzi Ci łatwo, z czym masz trudności i co trzeba doszlifować. Na tym skupiamy się drugiego dnia.'],
+                                                ['4.jpg','Taniec solo','1 h','Powtarzasz i rozbudowujesz ruchy solo, żeby wychodziły Ci bez myślenia.'],
+                                                ['6.webp','Taniec w parze, podnoszenie i praktyka','4 h','Uczysz się efektownego podnoszenia partnerki, którego nie uczy żadna szkoła tańca, a potem praktyka, praktyka, praktyka. Partnerki się zmieniają, więc po szkoleniu zatańczysz z każdą.']]]];
+        ps.insertAdjacentHTML('beforeend','<div class="mk-prog"><div class="mk-days">'+days.map(d=>'<div class="mk-day"><div class="mk-day-h"><b>'+d[0]+'</b><span>'+d[1]+'</span></div><ol class="mk-prog-list">'+d[2].map(s=>'<li><div class="mk-prog-img" style="background-image:url('+K+s[0]+')"></div><div class="mk-prog-t"><em class="mk-dur">'+s[2]+'</em><b>'+s[1]+'</b><span>'+s[3]+'</span></div></li>').join('')+'</ol>'+'</div>').join('')+'</div><div class="mk-prog-eff"><p><b>Efekt po 2 dniach:</b> wychodzisz na parkiet i wiesz, co robić, solo i w parze. Sprawdź sam.</p><a href="#cena" class="mk-prog-cta">Wybierz termin i zapisz się</a></div></div>');
+        { const c=ps.querySelector('.mk-prog-cta'); if (c) c.addEventListener('click',e=>{ e.preventDefault(); const t=document.getElementById('cena')||sec('26e0f960'); if (t) t.scrollIntoView({behavior:'smooth',block:'start'}); }); }
+        tag(ps,'program: sobota i niedziela zamiast 6 modułów'); } }
+
+    { const ib=sec('b04b97c'); const tx=ib&&ib.querySelector('[data-id="28d90f6"] .elementor-widget-container');
+      if (tx) tx.innerHTML='<p>Możesz dalej czuć, jak po wyjściu na parkiet wstyd zżera Cię od środka, albo zapisać się do klasycznej szkoły tańca i czekać miesiącami na efekty. Możesz też postawić na system Dance Control, który wybrało już ponad 6500 osób.</p>';
+      if (ib) tag(ib,'przywrócone · krótszy wstęp, 6500 osób');
+      const cs=sec('0ef232f'); const g=cs&&cs.querySelector('[data-id="afe108e"]');
+      const g2=cs&&cs.querySelector('[data-id="2c9a321"]');
+      if (g && g2 && !cs.querySelector('.mk-plus6')) { const n=g2.cloneNode(true); n.classList.add('mk-plus6');
+        const t=n.querySelector('.elementor-icon-box-title, .elementor-icon-box-description, p, span.elementor-icon-box-title');
+        const tt=n.querySelector('.elementor-icon-box-title')||t; tt.innerHTML='<span>Szkolenie tylko dla mężczyzn: ćwiczysz wśród takich samych początkujących jak Ty.</span>';
+        g.insertAdjacentElement('beforebegin', n); }
+      if (cs) tag(cs,'przywrócone · + „tylko dla mężczyzn”'); }
+
+    { const acc=document.querySelector('[data-id="09e39ec"]'); const items=acc?[...acc.querySelectorAll('details')]:[];
+      if (items.length>2 && !acc.querySelector('.mk-faq-nocleg')) { const c=items[1].cloneNode(true); c.removeAttribute('open'); c.classList.add('mk-faq-nocleg');
+        c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+        c.querySelector('summary .e-n-accordion-item-title-text').textContent=' Jestem spoza Warszawy. Co z noclegiem? ';
+        const reg=[...c.children].find(e=>e.tagName!=='SUMMARY');
+        if (reg) reg.innerHTML='<div class="mk-faq-a"><p>Jeśli dojeżdżasz z daleka, zostań na noc między dniami szkolenia. Nocleg rezerwujesz sam — najprościej wpisać adres sali w Booking albo Airbnb, w okolicy jest dużo opcji.</p></div>';
+        items[0].insertAdjacentElement('afterend', c); tag(c,'nowe pytanie'); } }
+
+    { const dk=sec('4bf64ee'); if (dk) { dk.classList.add('mk-dk');
+        ['bf5101a','c06572c','6cc8bb1','7b9a2d0','083b05f','1be5282'].forEach(id=>{ const w=dk.querySelector('[data-id="'+id+'"]'); if(w) w.style.display='none'; });
+        const ico=['💍','🪵','💃','🪩','🚗'];
+        const pts=[['Masz wesele za kilka tygodni','Zdążysz, bo wystarczy jeden weekend.'],
+          ['Nigdy nie tańczyłeś i czujesz się jak drewno','Zaczynamy od zera: od rytmu i podstawowego kroku.'],
+          ['Nie masz partnerki','Każdy tańczy z własną trenerką przez całe szkolenie.'],
+          ['Chcesz pewnie wyjść na parkiet w klubie lub na evencie','Dostaniesz zestaw ruchów, które połączysz do każdej muzyki.'],
+          ['Przyjeżdżają do nas mężczyźni z całej Polski','Zamiast jeździć na zajęcia co tydzień przez kilka miesięcy, przyjeżdżasz raz i masz temat tańca z głowy.']];
+        const h=dk.querySelector('[data-id="ff225c0"]');
+        if (h) h.insertAdjacentHTML('afterend','<ul class="mk-dk-list">'+pts.map((p,i)=>'<li><i class="mk-dk-ico">'+ico[i]+'</i><div><b>'+p[0]+'</b><span>'+p[1]+'</span></div></li>').join('')+'</ul>');
+        { const dkv=new URLSearchParams(location.search).get('dk') || '2'; const im=dk.querySelector('[data-id="8a3abd5"] img');
+          if (dkv && im) { im.removeAttribute('srcset'); im.removeAttribute('sizes'); im.src='https://jakublubczynski.github.io/makieta-grupowe/c/kadry/dk_'+dkv+'.jpg'; dk.classList.add('mk-dk-photo'); } }
+        tag(dk,'zmiana · Dla kogo (nowa treść, jasne tło)'); } }
+
+    sec('72df6610').id = 'program';
+    sec('2e97dbb').id = 'weekend';
+    sec('4700882').id = 'faq';
+
+    // --- cena i terminy (zmiana 2, 4, 11)
+    const price = sec('26e0f960'); price.id = 'cena'; price.classList.add('mk-price');
+    [...document.querySelectorAll('p, span, div, h2, h3, h4')].filter(x => [...x.childNodes].some(n => n.nodeType === 3 && /Napisz\s+do\s+nas\s+wiadomo/.test(n.textContent))).forEach(x => { x.textContent = 'Wybierz weekend i zapisz się. Bezpłatna zmiana terminu do 14 dni przed szkoleniem.'; x.classList.add('mk-lead'); });
+    // poprawka 1 (21.12): duża granatowa cena, raty pod spodem, bez kwoty VAT
+    const ph = byText('.elementor-heading-title', /2500/, price);
+    if (ph) {
+      ph.innerHTML = '<span class="mk-p-name">SZKOLENIE GRUPOWE</span>';
+      ph.insertAdjacentHTML('afterend', '<div class="mk-p-big">2&nbsp;500&nbsp;zł</div><div class="mk-p-raty">lub 10 rat po 250&nbsp;zł (0%)</div><div class="mk-p-brutto">cena brutto · raty 0% PayU: 5, 7 albo 10 rat</div>');
+    }
+    price.querySelectorAll('li, .elementor-icon-list-text').forEach(li => {
+      li.innerHTML = li.innerHTML.replace(/Indywidualny feedback i dostęp do dwóch trenerów w trakcie szkolenia/, 'Indywidualny feedback od głównego trenera i Twojej trenerki')
+        .replace(/Twoja piękna indywidualna trenerka/, 'Twoja indywidualna trenerka')
+        .replace(/Materiały \(kurs online, pisemne oraz ćwiczenia\)/, 'Kurs wideo Dance Control Online na 90 dni')
+        // poprawka 4 (21.12): krótszy opis systemu
+        .replace(/Niezawodny system, dzięki któremu nauczysz się tańczyć w 2 dni z dziewczyną na imprezę lub do klubu/, 'System Dance Control: tańczysz z partnerką po 2 dniach');
+    });
+    // poprawka 4 (21.12): „Twoja indywidualna trenerka” na pierwszym miejscu listy
+    const trLi = [...price.querySelectorAll('.elementor-icon-list-item')].find(x => /Twoja indywidualna trenerka/.test(x.innerText));
+    if (trLi) trLi.parentNode.prepend(trLi);
+    const form = price.querySelector('form.cart');
+    // poprawka 2 (21.12): na liście 3 najbliższe terminy z liczbą wolnych miejsc; terminy, które minęły, znikają
+    if (form) {
+      const months = { stycznia: 0, lutego: 1, marca: 2, kwietnia: 3, maja: 4, czerwca: 5, lipca: 6, sierpnia: 7, 'września': 8, 'października': 9, listopada: 10, grudnia: 11 };
+      const now = new Date(); now.setHours(0, 0, 0, 0);
+      let vars = []; try { vars = JSON.parse(form.getAttribute('data-product_variations')) || []; } catch (e) {}
+      const terms = vars.filter(v => v.is_in_stock).map(v => {
+        const t = v.attributes.attribute_data; const m = t.match(/^(\d+)-(\d+)\s+(\S+)/);
+        if (!m) return null;
+        const mi = months[m[3].toLowerCase()]; if (mi === undefined) return null;
+        let y = now.getFullYear(); let d = new Date(y, mi, +m[2]); if (d < now && (now - d) > 1000 * 60 * 60 * 24 * 60) d = new Date(++y, mi, +m[2]);
+        return { t, d, y, label: (+m[1]) + '–' + (+m[2]) + ' ' + m[3].toLowerCase(), left: v.max_qty };
+      }).filter(x => x && x.d >= now).sort((a, b) => a.d - b.d).slice(0, 3);
+      // zmiana 21.12 (Jakub): zostaje rozwijana lista, ale liczba wolnych miejsc jest widoczna już na liście
+      const sel = form.querySelector('select[name="attribute_data"]');
+      const seats = n => n ? ' · zostały ' + n + ' ' + (n === 1 ? 'miejsce' : (n < 5 ? 'miejsca' : 'miejsc')) : '';
+      const byVal = {}; terms.forEach(x => { byVal[x.t] = x.label + seats(x.left); });
+      const relabel = () => {
+        if (!sel) return;
+        [...sel.options].forEach(o => {
+          if (!o.value) { if (o.text !== 'Wybierz termin') o.text = 'Wybierz termin'; return; }
+          if (byVal[o.value]) { if (o.text !== byVal[o.value]) o.text = byVal[o.value]; }
+          else o.remove(); // terminy, które minęły albo są poza 3 najbliższymi
+        });
+      };
+      relabel();
+      if (sel) new MutationObserver(relabel).observe(sel, { childList: true, subtree: true, characterData: true });
+      const lab = form.querySelector('table.variations th.label'); if (lab) lab.style.display = 'none';
+      if (sel) sel.classList.add('mk-select');
+      const dh = byText('.elementor-heading-title', /Dostępne terminy/, price); if (dh) dh.textContent = 'Wybierz termin';
+      // poprawka 3 (21.12): przycisk mówi, co robi klient
+      const fix = () => { const b = form.querySelector('.single_add_to_cart_button'); if (b && b.textContent.trim() !== 'Wybieram ten termin') b.textContent = 'Wybieram ten termin'; };
+      fix(); new MutationObserver(fix).observe(form, { childList: true, subtree: true, characterData: true });
+    }
+    // poprawka 5 (21.12): na telefonie bez dużego zdjęcia pod formularzem (CSS: .mk-price-photo)
+    const photo = price.querySelector('[data-id="6a936fcd"]'); if (photo) photo.classList.add('mk-price-photo');
+    if (form) form.insertAdjacentHTML('afterend', '<ul class="mk-trust"><li>Bezpłatna zmiana terminu do 14 dni przed szkoleniem</li><li>Jeśli po szkoleniu nie będziesz zadowolony, zwrócimy Ci pieniądze — zgłoszenie do 14 dni po szkoleniu</li><li>BLIK · karta · szybki przelew · raty 0% PayU · faktura</li></ul><p class="mk-ask">Masz pytanie przed zapisem? <a href="tel:+48796123999">Napisz lub zadzwoń: +48 796 123 999</a></p>');
+    tag(price, 'zmiana 2 · 4 · 11 · z 27,5. ekranu na ok. 9.');
+
+    // --- opinie (zmiana 6): bez zrzutów z Messengera
+    const rev = sec('333468d'); rev.id = 'opinie';
+    rev.querySelectorAll('[data-elementor-id="342"]').forEach(hide);
+    tag(rev, 'zmiana 6 · bez 6 ekranów zrzutów z Messengera');
+
+    // --- formularz „Zadaj nam dowolne pytanie” → link (zmiana 11)
+    const ask = byText('.elementor-heading-title', /ZADAJ NAM/);
+    if (ask) { const s = ask.closest('.elementor-top-section, .e-con.e-parent'); if (s) { hide(s); } }
+
+    // --- spójne liczby (zmiana 8)
+    const kim = sec('1181023');
+    kim.querySelectorAll('.elementor-widget-text-editor').forEach(t => {
+      t.innerHTML = t.innerHTML.replace(/ponad 5 500 osób/g, 'ponad 6500 osób').replace(/Od 11 lat/g, 'Od ponad dekady').replace(/Tańczę od ponad 1\d lat/g, 'Tańczę od 18 lat');
+    });
+    tag(kim, 'zmiana 8 · jeden blok o Damianie, spójne liczby');
+
+    // --- gwarancja z terminem
+    const gw = sec('3be6b76');
+    const gt = gw && gw.querySelector('.elementor-widget-text-editor');
+    if (gt) gt.insertAdjacentHTML('beforeend', '<p style="font-weight:600">Wystarczy, że napiszesz do nas w ciągu 14 dni po odbyciu szkolenia.</p>');
+
+    // --- link zamiast formularza pod FAQ
+    sec('4700882').insertAdjacentHTML('beforeend', '<p class="mk-ask" style="padding:0 20px 40px">Nie ma Twojego pytania? <a href="tel:+48796123999">Napisz do nas albo zadzwoń: +48 796 123 999</a></p>');
+
+    // --- pasek przy kciuku (zmiana 3)
+    const st = document.createElement('div'); st.className = 'mk-sticky';
+    st.innerHTML = '<div class="p">2&nbsp;500&nbsp;zł<small>lub 10&nbsp;×&nbsp;250&nbsp;zł</small></div><a class="mk-btn" href="#cena">Wybierz termin</a>';
+    document.body.appendChild(st);
+    let a = false, b = false; const heroBtn = lastBtn || hero;
+    new IntersectionObserver(e => { a = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; st.classList.toggle('on', a && !b); }).observe(heroBtn);
+    new IntersectionObserver(e => { b = e[0].isIntersecting; st.classList.toggle('on', a && !b); }, { threshold: 0.05 }).observe(price);
+
+
+    // ===== MAKIETA C (21.12.2026): zmiany według wzorca strony sprzedażowej =====
+    const HC=(a,b,cls)=>'<div class="elementor-element elementor-element-ff225c0 text-with-arrow elementor-widget elementor-widget-heading mk-h-wrap mk-hc '+(cls||'')+'"><div class="elementor-widget-container"><h2 class="elementor-heading-title elementor-size-default">'+(a?'<span class="text">'+a+'</span>':'')+'<span class="marked-container"><span class="marked">'+b+'<span class="arrow"></span></span></span></h2></div></div>';
+    const tagC=(el,t)=>{ if(!el) return; tag(el,t); const x=el.querySelector(':scope > .mk-tag'); if(x){ x.classList.add('mk-tag-c'); } };
+    const toCena=e=>{ e.preventDefault(); const c=document.getElementById('cena'); if(c) c.scrollIntoView({behavior:'smooth',block:'start'}); };
+    const GW='Jeśli po szkoleniu uznasz, że Ci się nie podobało albo nie czujesz wartości z tego, czego się nauczyłeś, oddamy Ci całą wpłaconą kwotę. Wystarczy jeden mail w ciągu 14 dni.';
+
+    // C1: „Co dostajesz w cenie” + „Dlaczego 2 500 zł” tuż przed ceną (treść: oferta Karola, sekcje 6, 10 i 11)
+    { const s=document.createElement('section'); s.className='mk-c mk-stack'; s.id='co-dostajesz';
+      const it=[['🗓️','2 dni, 10 godzin na sali','Sobota 10:00–15:00 i niedziela 9:30–15:00 w Warszawie.'],
+        ['💃','Twoja indywidualna trenerka','Tańczysz z nią w parze. Daje Ci bezpośredni feedback i poprawia Cię na bieżąco. Tańczysz też z pozostałymi trenerkami.'],
+        ['🎯','Główny trener i dodatkowe trenerki','Szkolenie prowadzi główny trener, a dodatkowe trenerki chodzą po sali i pomagają.'],
+        ['🧠','System Dance Control','Rytm, prosty zestaw ruchów, łączenie ich w swobodny taniec i pewne prowadzenie partnerki. Bez skomplikowanych schematów i bez choreografii.'],
+        ['📱','Kurs Dance Control Online na 90 dni','Po szkoleniu utrwalasz i ćwiczysz w domu. 90 dni liczymy od dnia, w którym odbierzesz kurs.'],
+        ['🛡️','Gwarancja satysfakcji',GW]];
+      s.innerHTML='<div class="mk-in">'+HC('CO DOSTAJESZ ','W CENIE')+'<ul class="mk-stack-l">'+it.map(x=>'<li><i>'+x[0]+'</i><div><b>'+x[1]+'</b><span>'+x[2]+'</span></div></li>').join('')+'</ul>'+
+        '<div class="mk-why"><b>Dlaczego 2&nbsp;500&nbsp;zł?</b><p>Nie płacisz za godziny na sali, tylko za efekt. To system stworzony dla mężczyzn, który w 2 dni daje praktyczny taniec na wesela, imprezy i do klubu. Zamiast długich miesięcy zajęć masz jeden intensywny weekend, własną trenerkę i korektę na żywo, a potem kurs online do utrwalenia. Jeśli uznasz, że nie było warto, oddamy Ci pieniądze.</p></div></div>';
+      root.insertBefore(s, sec('26e0f960')); tag(s,'C1 · nowa sekcja: co dostajesz + dlaczego taka cena'); }
+
+    // C3: przy zapisie adres i godziny + wyraźne „Masz pytanie?”
+    { const pr=document.getElementById('cena'); const ak=pr&&pr.querySelector('.mk-ask');
+      if (ak) { ak.insertAdjacentHTML('beforebegin','<p class="mk-where">📍 Warszawa, al. Prymasa Tysiąclecia 76E (metro Młynów) · sobota 10:00–15:00, niedziela 9:30–15:00</p>');
+        ak.classList.add('mk-ask-c'); ak.innerHTML='<b>Masz pytanie przed zapisem?</b> Zadzwoń: <a href="tel:+48796123999">+48 796 123 999</a> albo napisz: <a href="mailto:info@dancecontrol.pl">info@dancecontrol.pl</a>'; }
+      tagC(pr,'C3 · adres i godziny + „Masz pytanie?” przy zapisie'); }
+
+    // C4: „Nie dla Ciebie, jeśli…” (persona Karola, sekcja 10; oferta, sekcja 4)
+    { const dk=sec('4bf64ee'); const ul=dk&&dk.querySelector('.mk-dk-list');
+      if (ul) { ul.insertAdjacentHTML('afterend','<div class="mk-notfor"><b>To szkolenie nie jest dla Ciebie, jeśli:</b><ul><li>szukasz choreografii albo jednego układu, np. pierwszego tańca na własne wesele,</li><li>chcesz uczyć się stylów turniejowych,</li><li>wolisz zajęcia raz w tygodniu przez kilka miesięcy.</li></ul></div>'); tagC(dk,'C4 · „nie dla Ciebie, jeśli…”'); } }
+
+    // C5: opinie w formie „przed → po” (słowa kursantów z istniejących opinii, bez dopisków)
+    { const rv=sec('333468d');
+      const pp=[['Kamil Dąbrowski','Przed szkoleniem niechętnie tańczyłem, czułem się skrępowany i mało swobodnie.','Taniec sprawia mi ogromną przyjemność i wiem, jak poruszać się po parkiecie.'],
+        ['Michał Sitarek','Nie lubiłem tańczyć, ponieważ uważałem, że moje ruchy są niezgrabne i śmieszne.','Szkolenie pozwoliło mi tę barierę przełamać, a dodatkowo nauczyłem się wielu ciekawych, nowych ruchów.'],
+        ['Tomek Hebda','Mówili, że nauczą mnie rytmu. Nie wierzyłem.','Nie dość, że obietnicę dowieźli, to jeszcze dodali (…) świetnie poukładane szkolenie, które pozwala Ci tańczyć już podczas kursu.']];
+      if (rv && !rv.querySelector('.mk-pp')) { const t=rv.querySelector(':scope > .mk-tag');
+        const html='<div class="mk-pp"><div class="mk-in">'+HC('CO MÓWIĄ ','PO SZKOLENIU')+'<div class="mk-pp-g">'+pp.map(x=>'<div class="mk-pp-c"><div class="pr"><span class="lb">Przed</span><p>„'+x[1]+'”</p></div><div class="po"><span class="lb">Po</span><p>„'+x[2]+'”</p></div><p class="who">'+x[0]+'</p></div>').join('')+'</div></div></div>';
+        if (t) t.insertAdjacentHTML('afterend',html); else rv.insertAdjacentHTML('afterbegin',html);
+        tagC(rv,'C5 · opinie przed → po'); } }
+
+    // C6: sprzątanie
+    hide(sec('2e97dbb')); // „Ważne informacje” – dublowały FAQ (i miały niedzielę od 10:00)
+    { const a=sec('b04b97c'), b=sec('0ef232f'); const ac=a&&a.querySelector(':scope > .elementor-container');
+      if (ac && b) { const bt=b.querySelector(':scope > .mk-tag'); if (bt) bt.after(ac); else b.prepend(ac); ac.classList.add('mk-merged'); hide(a); tagC(b,'C6 · połączone: „Czy jest inna droga” + porównanie'); } }
+    tagC(sec('1181023'),'C6 · „Kim jestem” przeniesione przed cenę');
+    { const fq=sec('4700882'); if (fq) { fq.querySelectorAll('details').forEach(d=>{ const q=(d.querySelector('summary')||{}).innerText||''; if (/Dla kogo przeznaczone|Co dokładnie obejmuje program|Ile kosztuje udział/.test(q)) d.style.display='none'; }); tagC(fq,'C6 · FAQ bez 3 pytań, które dublowały sekcje'); } }
+
+    // C2: zamknięcie strony z przyciskiem i P.S.
+    { const s=document.createElement('section'); s.className='mk-c mk-close'; s.id='zapis';
+      s.innerHTML='<div class="mk-in">'+HC('ZAPISZ SIĘ NA ','NAJBLIŻSZY WEEKEND','mk-hw-dark')+
+        '<p class="mk-close-sub">Naucz się tańczyć z kobietą w 2 dni — na weselu, imprezie i w klubie. Od zera, z własną trenerką.</p>'+
+        '<p class="mk-close-info">📅 Najbliższy termin: <b>9–10 stycznia 2027</b> · <span class="mk-hot">zostały 3 miejsca</span><br>💳 2&nbsp;500&nbsp;zł lub 10 rat po 250&nbsp;zł (0%)</p>'+
+        '<a href="#cena" class="mk-btn mk-close-btn">Wybierz termin i zapisz się</a>'+
+        '<p class="mk-close-g">🛡️ '+GW+'</p>'+
+        '<p class="mk-close-ask">Masz pytanie? Zadzwoń: <a href="tel:+48796123999">+48 796 123 999</a> albo napisz: <a href="mailto:info@dancecontrol.pl">info@dancecontrol.pl</a></p>'+
+        '<p class="mk-ps"><b>P.S.</b> Jeśli zastanawiasz się, czy 2 dni wystarczą: ponad 6500 osób już to sprawdziło, a Ty niczym nie ryzykujesz. Jeśli po szkoleniu uznasz, że to nie było dla Ciebie, oddamy Ci całą kwotę.</p></div>';
+      root.appendChild(s); s.querySelector('.mk-close-btn').addEventListener('click',toCena); tag(s,'C2 · nowe zamknięcie strony z P.S.'); }
+
+    const bar = document.createElement('div'); bar.className = 'mk-bar';
+    bar.textContent = 'MAKIETA C: wersja B + zmiany według wzorca strony sprzedażowej (21.12.2026). Żółte etykiety = numer poprawki. Na stronie nic nie zmieniono.';
+    document.body.prepend(bar);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();

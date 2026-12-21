@@ -61,7 +61,7 @@
     if (wv === 'e') {
       const o = hero.querySelector('.mk-offer'); const info = o.querySelector('.mk-offer-info');
       // 21.12: mniej elementów, więcej powietrza; „W cenie” jako spokojna linia tekstu
-      info.innerHTML = '<div class="mk-incl2">W cenie: 2 dni po 5 h szkolenia na żywo · Twoja indywidualna trenerka · kurs online na 90 dni</div>' +
+      info.innerHTML = '<div class="mk-incl"><span class="lbl">W cenie:</span><span class="chip">2 dni po 5 h szkolenia na żywo</span><span class="chip">Twoja indywidualna trenerka</span><span class="chip">dostęp do kursu online na 90 dni</span></div>' + // 21.12: Jakub woli kafelki
         '<div class="mk-li"><span class="ic">💳</span><b style="color:#F5C70F">10 rat po 250&nbsp;zł</b> (0%) lub 2&nbsp;500&nbsp;zł</div>' +
         '<div class="mk-li"><span class="ic">📅</span>Najbliższy termin: <b>9–10 stycznia 2027</b><span class="mk-sep"> · </span><span class="mk-hot">zostały 3 miejsca</span></div>';
       g.innerHTML = '🛡️ Jeśli w ciągu 14 dni od szkolenia zgłosisz nam, że nie jesteś zadowolony z efektów, zwrócimy Ci pieniądze.';

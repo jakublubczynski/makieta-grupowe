@@ -709,3 +709,7 @@ i.mk-ico svg{width:100%;height:100%;display:block}
 @media(max-width:899px){.mk-w-e .mk-incl2{font-size:14px;margin:16px 0 12px}.mk-w-e .mk-li{font-size:15px;margin:6px 0}.mk-w-e .mk-offer{margin-bottom:20px!important}}
 .mk-w-e .mk-hot{color:#F5C70F;font-weight:600}
 @media(max-width:899px){.mk-w-e .mk-sep{display:none}.mk-w-e .mk-hot{display:block;padding-left:26px}}
+
+/* 21.12: wróciły kafelki „W cenie” (Jakub), z większym odstępem */
+.mk-w-e .mk-incl{margin:22px 0 16px}
+@media(max-width:899px){.mk-w-e .mk-incl{margin:16px 0 12px}}
