@@ -818,3 +818,39 @@ i.mk-ico svg{width:100%;height:100%;display:block}
 .mk-story [data-id="0bc3e94"]{width:100%!important;text-align:center}.mk-story [data-id="0bc3e94"] .elementor-widget-container{text-align:center}.mk-story [data-id="0bc3e94"] .elementor-heading-title{display:inline-block}
 .mk-story [data-id="d867ac2"] > .elementor-widget-wrap{justify-content:center!important}
 .mk-story [data-id="1181023"] .elementor-element.elementor-element-0bc3e94, .mk-story .elementor-element.elementor-element-0bc3e94{--container-widget-width:100%!important;width:100%!important;max-width:100%!important;flex:0 0 100%!important;margin-left:auto!important;margin-right:auto!important}
+/* C16: 4 układy sekcji historii */
+/* wspólne: przy wariantach 3 i 4 kolumny od góry */
+.mk-st3 [data-id="b8ae7ef"] > .elementor-widget-wrap,.mk-st4 [data-id="b8ae7ef"] > .elementor-widget-wrap,.mk-st3 [data-id="d867ac2"] > .elementor-widget-wrap,.mk-st4 [data-id="d867ac2"] > .elementor-widget-wrap{align-content:flex-start!important;align-items:flex-start!important}
+.mk-st3 [data-id="74edde6"],.mk-st4 [data-id="74edde6"]{width:100%}
+/* 2: oś czasu */
+.mk-tl{display:flex;flex-direction:column;gap:36px;max-width:1040px;margin:8px auto 0;column-count:1!important}
+.mk-st2 [data-id="229adbe"] .elementor-widget-container{column-count:1!important}
+.mk-tl-row{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:40px;align-items:center}
+.mk-tl-rev{grid-template-columns:minmax(0,1fr) minmax(0,340px)}.mk-tl-rev .mk-ba-i{order:2}
+.mk-tl .mk-ba-i{aspect-ratio:4/4.6}
+.mk-tl-l{display:inline-block;font:800 20px "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;background:#F5C70F;color:#000F2B;padding:3px 12px;border-radius:8px;margin-bottom:12px}
+.mk-tl-q{font:600 19px/1.5 Poppins,sans-serif!important;color:#000F2B}
+@media(max-width:899px){.mk-tl-row,.mk-tl-rev{grid-template-columns:minmax(0,1fr);gap:14px}.mk-tl-rev .mk-ba-i{order:0}.mk-tl .mk-ba-i{aspect-ratio:4/3.4}}
+/* 3: suwak przed/po */
+.mk-sl{position:relative;aspect-ratio:3/3.8;border-radius:16px;overflow:hidden;background:#000F2B;user-select:none}
+.mk-sl img{position:absolute;top:0;left:0;height:100%!important;object-fit:cover;border-radius:0!important;max-width:none!important}
+.mk-sl-a{width:100%!important;object-position:52% 30%}
+.mk-sl-bw{position:absolute;top:0;left:0;bottom:0;overflow:hidden;border-right:3px solid #F5C70F}
+.mk-sl-b{object-position:22% 35%;filter:grayscale(.35)}
+.mk-sl-h{position:absolute;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#F5C70F;color:#000F2B;display:flex;align-items:center;justify-content:center;font:800 18px Poppins,sans-serif;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.mk-sl-h i{font-style:normal}
+.mk-sl-c{position:absolute;bottom:12px;font:800 20px "Barlow Condensed",sans-serif;padding:3px 10px;border-radius:8px;pointer-events:none}
+.mk-sl-cb{left:12px;background:#fff;color:#000F2B}.mk-sl-ca{right:12px;background:#F5C70F;color:#000F2B}
+.mk-sl input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.mk-sl-tip{font:400 13px Poppins,sans-serif;color:#5d6677;text-align:center;margin:8px 0 22px}
+.mk-pq{margin:0 0 18px;padding:18px 20px;background:#000F2B;color:#fff;border-radius:12px;font:800 26px/1.15 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.mk-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mk-stats span{background:#f4f6fa;border-radius:12px;padding:14px;font:400 14px Poppins,sans-serif;color:#3a4356;text-align:center}
+.mk-stats b{display:block;font:800 34px "Barlow Condensed",sans-serif;color:#000F2B}
+/* 4: pionowo kiedyś → dziś */
+.mk-vb{position:relative;display:flex;flex-direction:column;gap:14px}
+.mk-vb .mk-ba-i{aspect-ratio:4/3.3}
+.mk-vb-arrow{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:#F5C70F;color:#000F2B;font:800 28px/52px Poppins,sans-serif;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.25);z-index:2}
+@media(max-width:899px){.mk-vb{flex-direction:row}.mk-vb .mk-ba-i{flex:1;aspect-ratio:3/4.2}.mk-vb-arrow{transform:translate(-50%,-50%) rotate(-90deg)}}
+.mk-vb .mk-ba-b img{object-position:35% 12%}
+.mk-tl .mk-ba-b img{object-position:30% 8%}
