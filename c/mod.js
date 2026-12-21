@@ -360,11 +360,11 @@
 
     // C8: na czym polega system (oferta Karola, sekcja 4) – w połączonej sekcji porównania
     { const cs=sec('0ef232f'); if (cs && !cs.querySelector('.mk-sys')) {
-        const pts=[['Stabilna baza','Stoisz pewnie i pracujesz górą ciała. Nie musisz skakać po parkiecie.'],
-          ['Najwyżej dwa kroki','Nogi robią najwyżej dwa kroki do przodu albo dwa do tyłu. Bez schematów typu „dwa na jeden”.'],
-          ['Wolna głowa','Nie liczysz kroków i nie analizujesz każdego ruchu. Słuchasz muzyki i tańczysz.'],
-          ['Pełna kontrola prowadzenia','Prowadzisz partnerkę pewnie, lekko i bezpiecznie, nawet jeśli ona nie zna kroków.']];
-        cs.insertAdjacentHTML('beforeend','<div class="mk-sys"><div class="mk-in">'+HC('NA CZYM POLEGA ','SYSTEM DANCE CONTROL','mk-hw-dark')+'<p class="mk-sys-l">Jak najmniej zbędnych ruchów, jak największy efekt.</p><div class="mk-sys-g">'+pts.map((x,i)=>'<div class="mk-sys-c"><em>'+(i+1)+'</em><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')+'</div></div></div>');
+        const pts=[['Na imprezę, nie na turniej','Uczysz się tańczyć tam, gdzie naprawdę tańczysz: na weselu, imprezie i w klubie. Do każdej muzyki, bez sztywnych zasad turniejowych.'],
+          ['Ty prowadzisz, ona nie musi znać kroków','W tańcu prowadzi mężczyzna, dlatego uczymy mężczyzn. Partnerka nie musi umieć tańczyć. Wystarczy, że da się poprowadzić.'],
+          ['MMA tańca','Najlepsze ruchy z różnych stylów połączone w jeden prosty system. Bierzesz to, co działa na parkiecie, a resztę pomijasz.'],
+          ['Szwedzki stół ruchów','Dostajesz figury w parze: obroty, przejścia i wychylenia. Wybierasz to, co lubisz, i łączysz w swoje sekwencje, za każdym razem inaczej.']];
+        cs.insertAdjacentHTML('beforeend','<div class="mk-sys"><div class="mk-in">'+HC('NA CZYM POLEGA ','SYSTEM DANCE CONTROL','mk-hw-dark')+'<div class="mk-sys-l"><p>System tańca stworzony specjalnie z myślą o imprezach, weselach i klubach. Skupia się przede wszystkim na prowadzeniu partnerki, żebyś odnalazł się w każdych warunkach, na każdej imprezie i do każdej muzyki.</p><p>To takie <strong>MMA tańca</strong>: dostajesz uniwersalne kroki, figury i obroty, które łączysz w sekwencje.</p></div><div class="mk-sys-g">'+pts.map((x,i)=>'<div class="mk-sys-c"><em>'+(i+1)+'</em><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')+'</div></div></div>');
         tagC(cs,'C8 · + na czym polega system'); } }
 
     // C10: „Wesele czy impreza nie poczekają” – po opiniach, z 3 najbliższymi terminami z WooCommerce
