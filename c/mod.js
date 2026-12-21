@@ -382,6 +382,9 @@
       fx('229adbe',/Tańczę od(?:&nbsp;|\s)+ponad(?:&nbsp;|\s)+1\d(?:&nbsp;|\s)+lat/,'Tańczę od 18 lat');
       fx('bfffa17',/grubo(?:&nbsp;|\s)+ponad(?:&nbsp;|\s)+5(?:&nbsp;|\s)?000/,'ponad 6500 osób'); }
 
+    // C12 (Jakub, 21.12): film „Jak wygląda szkolenie” niżej – najpierw problem i rozwiązanie, potem jak to wygląda
+    { const v=sec('dfccfd4'), cs=sec('0ef232f'); if (v && cs) { cs.after(v); tagC(v,'C12 · film przeniesiony po porównaniu i systemie'); } }
+
     // C2: zamknięcie strony z przyciskiem i P.S.
     { const s=document.createElement('section'); s.className='mk-c mk-close'; s.id='zapis';
       s.innerHTML='<div class="mk-in">'+HC('ZAPISZ SIĘ NA ','NAJBLIŻSZY WEEKEND','mk-hw-dark')+
